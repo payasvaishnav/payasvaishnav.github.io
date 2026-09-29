@@ -136,7 +136,7 @@ export default function Home() {
                   <a href={project.href} className="project-title" {...(project.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                     {project.title}
                   </a>
-                  <span className="project-technologies"> ({project.technologies.join(" / ")})</span>
+                  <span className="project-technologies"> ({project.label ?? project.technologies.join(" / ")})</span>
                 </li>
               ))}
             </ul>

@@ -1082,6 +1082,59 @@ html[data-theme="dark"] .hire-form-fallback a {
   white-space: nowrap;
 }
 
+.back-link {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 0.9rem;
+}
+
+.system-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.systems-intro {
+  max-width: 680px;
+  margin-top: 0;
+}
+
+.system-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-label {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+}
+
+.system-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.system-resource {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.system-resource:hover,
+.system-resource:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.system-resource-pending {
+  color: var(--muted);
+}
+
 .blog-post-title {
   margin-top: 18px;
   color: var(--link);

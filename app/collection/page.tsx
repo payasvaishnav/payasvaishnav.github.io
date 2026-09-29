@@ -29,10 +29,13 @@ export default function CollectionPage() {
                 <a href={project.href} className="project-title project-title-link" target={project.external ? "_blank" : undefined} rel={project.external ? "noopener noreferrer" : undefined}>
                   {project.title}
                 </a>
-                <span className="project-technologies" aria-label={`${project.title} technologies`}>
-                  {project.technologies.join(" / ")}
-                </span>
+                {!project.label && (
+                  <span className="project-technologies" aria-label={`${project.title} technologies`}>
+                    {project.technologies.join(" / ")}
+                  </span>
+                )}
               </div>
+              {project.label && <p className="project-label">{project.label}</p>}
               <p className="project-description">{project.description}</p>
             </li>
           ))}
