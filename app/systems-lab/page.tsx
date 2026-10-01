@@ -15,7 +15,6 @@ export default function SystemsLabPage() {
   return (
     <main className="page">
       <SiteHeader />
-      <Link href="/collection" className="back-link">← Collection</Link>
       <h2 className="collection-title">
         Systems Lab <span className="collection-count">({systems.length})</span>
       </h2>
@@ -24,32 +23,39 @@ export default function SystemsLabPage() {
       </p>
       <hr className="collection-sep" aria-hidden="true" />
 
-      <ul className="system-list">
+      <ol className="post-list system-list" role="list">
         {systems.map((system) => (
-          <li key={system.title} className="system-item">
-            <div className="project-heading">
-              <h3 className="project-title">{system.title}</h3>
-              <span className="project-technologies">
-                {system.technologies.join(" · ")}
-              </span>
-            </div>
-            <p className="project-description">{system.description}</p>
-            <div className="system-resources" aria-label={`${system.title} resources`}>
-              {system.resources.map((resource) =>
-                resource.href ? (
-                  <a key={resource.label} href={resource.href} className="system-resource">
-                    {resource.label} →
-                  </a>
-                ) : (
-                  <span key={resource.label} className="system-resource system-resource-pending">
-                    {resource.label}
-                  </span>
-                ),
-              )}
+          <li key={system.title}>
+            <div className="post-item">
+              <div className="post-header-line">
+                <span>{system.title}</span>
+              </div>
+              <p className="post-description">{system.description}</p>
+              <div className="system-item-footer">
+                <div className="system-resources" aria-label={`${system.title} resources`}>
+                  {system.resources.map((resource) =>
+                    resource.href ? (
+                      <Link
+                        key={resource.label}
+                        href={resource.href}
+                        className="system-resource"
+                        target={resource.href.startsWith("http") ? "_blank" : undefined}
+                        rel={resource.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      >
+                        {resource.label} {resource.href.startsWith("http") ? "↗" : "→"}
+                      </Link>
+                    ) : (
+                      <span key={resource.label} className="system-resource system-resource-pending">
+                        {resource.label}
+                      </span>
+                    ),
+                  )}
+                </div>
+              </div>
             </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </main>
   );
 }
