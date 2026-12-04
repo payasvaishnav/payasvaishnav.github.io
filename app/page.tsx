@@ -1,148 +1,69 @@
-import Link from "next/link";
-import type { IconType } from "react-icons";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { getAllPosts } from "@/lib/blog";
-import { getAllProjects } from "@/lib/projects";
-import GmailIcon from "@/components/gmail-icon";
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
 
 
 export default function Home() {
-  const posts = getAllPosts();
-  const projects = getAllProjects();
-
-  const socials: { label: string; href: string; icon: IconType; brand: string }[] = [
-    { label: "Twitter", href: "https://x.com/payasvaishnav", icon: FaXTwitter, brand: "x" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/payasv", icon: FaLinkedin, brand: "linkedin" },
-    { label: "GitHub", href: "https://github.com/payasvaishnav", icon: FaGithub, brand: "github" },
-    { label: "Email", href: "mailto:replypkv@gmail.com", icon: GmailIcon, brand: "gmail" },
-  ];
-  const recentPosts = posts.slice(0, 3);
-  const recentProjects = projects.slice(0, 3);
-
-  const formatDate = (date: string) => {
-    const parsedDate = new Date(date);
-
-    if (Number.isNaN(parsedDate.getTime())) {
-      return date;
-    }
-
-    return parsedDate.toLocaleDateString("en-US", {
-      month: "short",
-      day: "2-digit",
-      year: "numeric",
-    });
-  };
 
   return (
     <main className="page">
       <SiteHeader />
 
-      <section className="intro-grid">
-        <div className="intro-copy">
-          <p className="tagline">Always learning, leading, and solving problems :)</p>
+      <section className="intro-copy">
+<div className="intro-top">
+          <div className="profile-wrap-small">
+            <div className="profile-img-clip">
+              <ProfileImage />
+            </div>
+          </div>
+          <div className="intro-right">
+            <p className="intro-lead">
+              Hey, I&apos;m Payas Vaishnav. I reside in India and am currently enjoying my vacations.
+              I will be joining <a href="https://www.visa.co.in/" target="_blank" rel="noopener noreferrer">Visa</a> soon as a Software Engineer.
+              My work is mostly in distributed systems, infrastructure, financial technology, and writing a lot of code.
+              I learn a lot, whittle at things, and share what I find.
+            </p>
+            <p className="intro-lead">
+              Active on:{" "}
+              <a href="https://x.com/payasvaishnav" target="_blank" rel="noopener noreferrer">payasvaishnav</a> on Twitter;{" "}
+              <a href="https://linkedin.com/in/payasv" target="_blank" rel="noopener noreferrer">payasv</a> on LinkedIn;{" "}
+              <a href="https://github.com/payasvaishnav" target="_blank" rel="noopener noreferrer">payasvaishnav</a> on GitHub
+            </p>
+            <p className="intro-lead">email: <a href="mailto:replypkv@gmail.com">replypkv@gmail.com</a></p>
+          </div>
+        </div>
+
+        <div className="intro-sections">
           <p>
-            Hey, I am Payas Vaishnav, and I work on large-scale software systems, distributed infrastructure, and data pipelines, with a focus on 
-            performance, reliability, security, and system design. I am also interested in competitive programming and GenAI infrastructure. I am 
-            currently pursuing Computer Engineering at Pandit Deendayal Energy University.
+            <strong>work.</strong>{" "}I previously interned at{" "}
+            <a href="https://www.visa.co.in/" target="_blank" rel="noopener noreferrer">Visa</a>{" "}
+            as a Systems Architect Intern and at{" "}
+            <a href="https://www.jio.com" target="_blank" rel="noopener noreferrer">Jio Platforms</a>{" "}
+            as an SDE Intern. I also build a bunch of things on the side.
           </p>
           <p>
-            I previously worked at <a href="https://www.visa.co.in/" target="_blank" rel="noopener noreferrer">Visa</a> as a Systems Architect 
-            Intern on the Developer Experience (DX) - Solution Engineering team within the Operations and Infrastructure unit.
+            <strong>acads.</strong>{" "}I am pursuing Computer Engineering at Pandit Deendayal Energy University.
+            I tend to dig into a lot of things and go deep on them. Distributed systems, infrastructure,
+            and cloud are where most of that energy goes. I also enjoy competitive programming and have been
+            active on{" "}
+            <a href="https://codeforces.com/profile/psysecboi" target="_blank" rel="noopener noreferrer">Codeforces</a>{" "}
+            and other platforms. As vice-chair of the ACM student chapter I ran competitive programming and
+            other technical initiatives for 100+ students.
           </p>
           <p>
-            Before that, I worked at <a href="https://www.jio.com" target="_blank" rel="noopener noreferrer">Jio Platforms</a> as 
-            an SDE Intern, where I built a network instrumentation system to process and analyze large-scale network traffic.
-            My work involved developing C++ microservices for packet parsing and building data pipelines using Kafka and Docker.
+            <strong>obsessions.</strong>{" "}Distributed systems, financial infrastructure, data engineering,
+            agentic systems, GenAI, and security. Reliability, scale, and how data moves through large
+            systems are what keep me up at night. Mostly C++ and Python, some Go and Java, across Kafka,
+            Docker, Kubernetes, and AWS. I work alongside Claude and Codex for most of my work.
           </p>
           <p>
-            I also build independent systems and work on problems related to data processing, system design, and quantitative analysis.
-          </p>
-          <p>
-            I am an active competitive programmer (<a href="https://codeforces.com/profile/psysecboi" target="_blank" rel="noopener noreferrer">Codeforces Specialist</a>, Meta hackercup Round-2 Qualifier) and have led
-            initiatives to teach and scale problem-solving across a large group
-            of students (100+), as a vice-chair of the ACM student chapter at my university.
-          </p>
-          {/* <p>
-            I am interested in designing systems that are simple, efficient,
-            and reliable, and in understanding how they behave under real-world
-            constraints.
-          </p>  */}
-          <p>
-            Alongside this, I have an active interest in geopolitics, enjoy playing the tabla 
-            and ukulele, and follow and play a variety of sports.
+            <strong>life.</strong>{" "}I play the tabla and ukulele, follow geopolitics closely, and enjoy a
+            wide range of sports both as a player and a spectator. I am drawn to startups and entrepreneurship,
+            and spend a fair bit of time thinking about markets, investing, and personal finance.
           </p>
         </div>
 
-
-        <div className="profile-wrap">
-          <ProfileImage />
-
-          <ul className="socials">
-            {socials.map((social) => (
-              <li key={social.label}>
-                <a href={social.href} target="_blank" rel="noopener noreferrer" title={social.label}>
-                  <social.icon className={`brand-icon brand-icon-${social.brand}`} size={20} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
-      <div className="home-archives">
-        <section id="library" className="recent-posts">
-          <div className="recent-header">
-            <h2>Library of Articles <span className="collection-count">({posts.length})</span></h2>
-          <Link href="/library" className="recent-view-all">
-            View all →
-          </Link>
-          </div>
-          {recentPosts.length === 0 ? (
-            <p className="muted">Will be added soon :)</p>
-          ) : (
-            <ul className="post-list">
-              {recentPosts.map((post) => (
-                <li key={post.slug}>
-                  {post.date && (
-                    <>
-                      <span className="post-date">{formatDate(post.date)}</span>
-                      {" — "}
-                    </>
-                  )}
-                  <Link className="post-title" href={`/library/${post.slug}`}>
-                    {post.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section id="collection" className="recent-posts">
-          <div className="recent-header">
-            <h2>Collection of Cool Things <span className="collection-count">({projects.length})</span></h2>
-            <Link href="/collection" className="recent-view-all">
-              View all →
-            </Link>
-          </div>
-          {recentProjects.length === 0 ? (
-            <p className="muted">Projects will be added soon :)</p>
-          ) : (
-            <ul className="project-list">
-              {recentProjects.map((project) => (
-                <li key={project.title}>
-                  <a href={project.href} className="project-title" {...(project.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    {project.title}
-                  </a>
-                  <span className="project-technologies"> ({project.label ?? project.technologies.join(" / ")})</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
     </main>
   );
 }

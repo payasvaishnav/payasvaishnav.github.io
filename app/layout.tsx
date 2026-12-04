@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 import ContactTicker from "@/components/contact-ticker";
 import SiteFooter from "@/components/site-footer";
 import Analytics from "@/components/analytics";
@@ -28,7 +31,7 @@ export default function RootLayout({
           {`(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}})();`}
         </Script>
       </head>
-      <body>
+      <body className={inter.variable}>
         {children}
         <ContactTicker />
         <SiteFooter />
