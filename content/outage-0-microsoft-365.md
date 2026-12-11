@@ -28,11 +28,7 @@ But one server can only handle so many requests, and Microsoft 365 has hundreds 
 
 Your laptop shouldn't have to figure this out. So we put something in the middle, called a **gateway**.
 
-```text
-                          ┌──► Email servers
-You ───► [ Gateway ] ─────┼──► Teams servers
-                          └──► SharePoint servers
-```
+![Requests go through the gateway to email, Teams and SharePoint servers](/outage%5B0%5D-msft/pic-1.png)
 
 Every request hits the gateway first, and it does three things:
 
@@ -90,21 +86,17 @@ Normally, yes. When a server stops responding, the gateway system notices and se
 
 Say 10 servers share 700 requests per second, and each one starts choking above 100. (These numbers are made up to keep the math easy.)
 
-```text
-10 servers    70 each     all good
- 8 servers    87 each     still good
- 8 servers   106 each     150 extra requests arrive, now over the limit
- 7 servers   121 each     one freezes, the rest get its share
- 6 servers   141 each     another one freezes, even faster this time
-```
+| Servers | Load on each | What's happening |
+| --- | --- | --- |
+| 10 | 70 | All good |
+| 8 | 87 | Two go offline, still good |
+| 8 | 106 | 150 extra requests arrive, now over the limit |
+| 7 | 121 | One freezes, the rest get its share |
+| 6 | 141 | Another one freezes, even faster this time |
 
 Every server that freezes makes the others more likely to freeze. This is a **cascading failure**.
 
-```text
-Server freezes ──► Its traffic moves to others ──► They get more load
-      ▲                                                    │
-      └────────────────────────────────────────────────────┘
-```
+![A frozen server's traffic overloads the others, so more servers freeze](/outage%5B0%5D-msft/pic-2.png)
 
 On November 12, three things pushed the load over the limit:
 
@@ -124,11 +116,7 @@ Not so fast. While the servers were down, users didn't stop trying. Millions of 
 
 Now you bring one server back up. What does it see? Everyone, all at once.
 
-```text
-Server restarts ──► All the waiting traffic hits it ──► It freezes again
-       ▲                                                      │
-       └──────────────────────────────────────────────────────┘
-```
+![A restarted server gets all the waiting traffic and freezes again](/outage%5B0%5D-msft/pic-3.png)
 
 This is called a **thundering herd**. The server that just recovered is the only open door, so the whole crowd runs through it.
 
