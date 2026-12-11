@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
+import gfm from "remark-gfm";
 
 export type BlogPostMeta = {
   slug: string;
@@ -61,7 +62,7 @@ export function getAllPostSlugs(): string[] {
 export async function getPostBySlug(slug: string): Promise<BlogPost> {
   const markdown = getMarkdownBySlug(slug);
   const { data, content } = matter(markdown);
-  const processed = await remark().use(html).process(content);
+  const processed = await remark().use(gfm).use(html).process(content);
   // Add target and rel attributes to external links so they open in a new tab.
   // We only modify anchors without an existing `target` attribute and
   // whose `href` is protocol-relative or starts with http/https.

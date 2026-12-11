@@ -7,6 +7,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 import ContactTicker from "@/components/contact-ticker";
 import SiteFooter from "@/components/site-footer";
 import Analytics from "@/components/analytics";
+import NavigationProgress from "@/components/navigation-progress";
 
 export const metadata: Metadata = {
   title: {
@@ -32,6 +33,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={inter.variable}>
+        <NavigationProgress />
         {children}
         <ContactTicker />
         <SiteFooter />

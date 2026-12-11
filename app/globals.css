@@ -395,7 +395,7 @@ hr {
   margin-top: 1.75rem;
 }
 
-.system-article table {
+.post-content table {
   display: block;
   width: 100%;
   overflow-x: auto;
@@ -404,8 +404,8 @@ hr {
   font-size: 0.9em;
 }
 
-.system-article th,
-.system-article td {
+.post-content th,
+.post-content td {
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--line);
   text-align: left;
@@ -413,7 +413,7 @@ hr {
   min-width: 9rem;
 }
 
-.system-article th {
+.post-content th {
   background: color-mix(in srgb, var(--background) 92%, var(--foreground) 8%);
 }
 
@@ -1691,5 +1691,48 @@ html[data-theme="dark"] .hire-form-fallback a {
 
   .intro-copy {
     font-size: 1rem;
+  }
+}
+
+/* Progress bar shown while navigating between pages */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  height: 2px;
+  background: color-mix(in srgb, var(--foreground) 45%, transparent);
+  pointer-events: none;
+}
+
+.nav-progress-loading {
+  animation: nav-progress-load 8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+
+.nav-progress-done {
+  animation: nav-progress-finish 0.4s ease-out forwards;
+}
+
+@keyframes nav-progress-load {
+  from {
+    width: 0;
+  }
+  to {
+    width: 90%;
+  }
+}
+
+@keyframes nav-progress-finish {
+  from {
+    width: 70%;
+    opacity: 1;
+  }
+  60% {
+    width: 100%;
+    opacity: 1;
+  }
+  to {
+    width: 100%;
+    opacity: 0;
   }
 }
