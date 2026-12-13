@@ -31,6 +31,7 @@ export default function Home() {
             <p className="intro-lead">email: <a href="mailto:replypkv@gmail.com">replypkv@gmail.com</a></p>
           </div>
         </div>
+        
 
         <div className="intro-sections">
           <p>
