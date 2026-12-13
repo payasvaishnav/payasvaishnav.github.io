@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
 }
@@ -19,7 +19,11 @@ export default function Analytics({ measurementId }: { measurementId?: string })
 
     hasLoaded.current = true;
     window.dataLayer = window.dataLayer || [];
-    window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
+    window.gtag = function gtag() {
+      // gtag.js only runs commands pushed as the `arguments` object, not arrays
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
     window.gtag("js", new Date());
     window.gtag("config", measurementId, { send_page_view: false });
 
@@ -31,7 +35,7 @@ export default function Analytics({ measurementId }: { measurementId?: string })
 
   useEffect(() => {
     if (measurementId && window.gtag) {
-      window.gtag("config", measurementId, {
+      window.gtag("event", "page_view", {
         page_path: pathname,
       });
     }
