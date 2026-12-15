@@ -17,7 +17,8 @@ export default function SiteFooter() {
         <p className="site-footer-copy">
           &copy; 2026 <Link href="/">Payas Vaishnav</Link>{" "}
           <span aria-hidden="true">·</span>{" "}
-          <Link href="/policies">Policies &amp; Privacy</Link>
+          <Link href="/policies">Policies &amp; Privacy</Link>{" "}
+          <span aria-hidden="true">·</span> <Link href="/support">Support me</Link>
         </p>
 
         <ul className="site-footer-socials">

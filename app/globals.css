@@ -912,6 +912,58 @@ html[data-theme="dark"] .brand-icon-github {
   transform: none;
 }
 
+.support-body {
+  max-width: 56ch;
+  margin-top: 8px;
+}
+
+.support-body > p:first-child {
+  margin-top: 0;
+}
+
+.support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 6px 0 22px;
+  padding: 10px 18px;
+  border: 1px solid var(--foreground);
+  border-radius: 8px;
+  color: var(--foreground);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.support-link:hover,
+.support-link:focus-visible {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.support-note + .support-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.support-note a:hover,
+.support-note a:focus-visible {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.support-note {
+  margin-top: -10px;
+}
+
+.support-note {
+  font-size: 0.92rem;
+}
+
+
 .hire-form-wrap {
   width: 100%;
   margin-top: 16px;
