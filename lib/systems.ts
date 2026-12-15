@@ -28,6 +28,22 @@ const systems: SystemProject[] = [
       },
     ],
   },
+  {
+    slug: "webhook-delivery-system",
+    title: "Webhook Delivery System",
+    description: "At-least-once webhook delivery on Go and PostgreSQL, with a lease-based queue, HMAC signing and backoff retries.",
+    technologies: ["Go", "PostgreSQL", "Docker"],
+    resources: [
+      {
+        label: "Writeup",
+        href: "/systems-lab/webhook-delivery-system",
+      },
+      {
+        label: "Implementation",
+        href: "https://github.com/payasvaishnav/syslab-webhook-delivery-system",
+      },
+    ],
+  },
 ];
 
 export function getAllSystems(): SystemProject[] {

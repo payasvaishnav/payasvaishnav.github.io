@@ -443,6 +443,12 @@ hr {
   margin-top: 2.25rem;
 }
 
+/* Muted note under the final "Implementation" link. */
+.system-article h2:last-of-type + p + p {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
 .system-article h3 {
   margin-top: 1.75rem;
 }

@@ -224,6 +224,6 @@ Finally, inspecting Redis alongside HTTP responses gave me a better account of w
 
 ## Implementation
 
-[Source repository: syslab-distributed-rate-limiter](https://github.com/payasvaishnav/syslab-distributed-rate-limiter)
+Source repository: [syslab-distributed-rate-limiter](https://github.com/payasvaishnav/syslab-distributed-rate-limiter)
 
 The repository contains the FastAPI implementation, Compose services, load generator, tests, and raw project notebook. The API runs locally through Docker Compose. There is no live deployment link because I did not publicly deploy the service.
