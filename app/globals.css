@@ -16,6 +16,58 @@ html[data-theme="dark"] {
   --link: #8ab4ff;
 }
 
+/* Seasonal winter snow (Dec-Feb, home page only): a few faint flakes drifting down */
+.winter-snow {
+  display: none;
+}
+
+html[data-season="winter"] .winter-snow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.winter-snow svg {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  color: var(--link);
+  opacity: 0;
+  animation: snow-fall var(--d) linear var(--delay) infinite;
+}
+
+html[data-theme="dark"] .winter-snow svg {
+  color: #fff;
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.35;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(24px, 105vh) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-season="winter"] .winter-snow {
+    display: none;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

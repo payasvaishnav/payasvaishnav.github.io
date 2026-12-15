@@ -1,11 +1,13 @@
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
+import WinterSnow from "@/components/winter-snow";
 
 
 export default function Home() {
 
   return (
     <main className="page">
+      <WinterSnow />
       <SiteHeader />
 
       <section className="intro-copy">
