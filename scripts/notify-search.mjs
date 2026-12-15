@@ -4,7 +4,7 @@
 //  - Bing/Yandex etc.: IndexNow ping for every URL in the sitemap (needs INDEXNOW_KEY)
 import crypto from "node:crypto";
 
-const SITE = (process.env.SITE_URL || "https://psysecboi.github.io").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL || "https://payasvaishnav.github.io").replace(/\/$/, "");
 const b64 = (v) => Buffer.from(typeof v === "string" ? v : JSON.stringify(v)).toString("base64url");
 
 async function googleSubmitSitemap(saJson) {

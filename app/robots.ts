@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://psysecboi.github.io";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.github.io";
 
 export default function robots(): MetadataRoute.Robots {
   return {

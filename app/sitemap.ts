@@ -4,7 +4,7 @@ import { getAllSystems } from "@/lib/systems";
 
 export const dynamic = "force-static";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://psysecboi.github.io";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.github.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "/library", "/collection", "/systems-lab", "/support", "/policies"].map(
