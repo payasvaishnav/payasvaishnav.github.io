@@ -19,9 +19,6 @@ export default function SiteFooter() {
           <span aria-hidden="true">·</span>{" "}
           <Link href="/policies">Policies &amp; Privacy</Link>{" "}
           <span aria-hidden="true">·</span> <Link href="/support">Support me</Link>
-          {" "}
-          <span aria-hidden="true">·</span>{" "}
-          <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/feed.xml`}>RSS</a>
         </p>
 
         <ul className="site-footer-socials">

@@ -10,7 +10,7 @@ import PostShare from "@/components/post-share";
 import PostComments from "@/components/post-comments";
 import SuggestedPost from "@/components/suggested-post";
 import TableOfContents from "@/components/table-of-contents";
-import ReadingProgress from "@/components/reading-progress";
+import MobileToc from "@/components/mobile-toc";
 import CodeCopyButtons from "@/components/code-copy-buttons";
 
 type BlogPostPageProps = {
@@ -71,7 +71,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <main className="page">
-      <ReadingProgress />
       <CodeCopyButtons />
       <SiteHeader />
       <h1 className="blog-post-title">{post.title}</h1>
@@ -101,6 +100,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Link>
       </div>
       <hr />
+      {showToc && <MobileToc items={post.toc} />}
       <div className={showToc ? "post-layout has-toc" : "post-layout"}>
         <article
           className="post-content"

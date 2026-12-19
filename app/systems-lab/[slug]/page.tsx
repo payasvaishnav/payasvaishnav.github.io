@@ -6,7 +6,7 @@ import SiteHeader from "@/components/site-header";
 import PostComments from "@/components/post-comments";
 import PostShare from "@/components/post-share";
 import TableOfContents from "@/components/table-of-contents";
-import ReadingProgress from "@/components/reading-progress";
+import MobileToc from "@/components/mobile-toc";
 import CodeCopyButtons from "@/components/code-copy-buttons";
 import MermaidDiagram from "@/components/mermaid-diagram";
 import { getAllSystems } from "@/lib/systems";
@@ -39,7 +39,6 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
 
   return (
     <main className="page">
-      <ReadingProgress />
       <CodeCopyButtons />
       <SiteHeader />
       <Link href="/systems-lab" className="back-link">← Systems Lab</Link>
@@ -48,6 +47,7 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
         <span>Tech stack:</span> {article.system.technologies.join(" · ")}
       </p>
       <hr />
+      {article.toc.length >= 3 && <MobileToc items={article.toc} />}
       <div className={article.toc.length >= 3 ? "post-layout has-toc" : "post-layout"}>
         <article className="post-content system-article">
           {article.blocks.map((block, index) => block.type === "mermaid" ? (
