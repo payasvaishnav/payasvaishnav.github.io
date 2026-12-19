@@ -1846,3 +1846,7 @@ html[data-theme="dark"] .hire-form-fallback a {
     opacity: 0;
   }
 }
+
+.post-comments {
+  margin-top: 32px;
+}

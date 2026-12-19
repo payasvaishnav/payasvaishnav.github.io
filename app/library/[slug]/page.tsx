@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getAllPostSlugs, getAllPosts, getPostBySlug } from "@/lib/blog";
 import SiteHeader from "@/components/site-header";
 import PostShare from "@/components/post-share";
+import PostComments from "@/components/post-comments";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -94,6 +95,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: post.contentHtml }}
       />
       <PostShare slug={post.slug} title={post.title} />
+      <PostComments term={`library/${post.slug}`} />
     </main>
   );
 }

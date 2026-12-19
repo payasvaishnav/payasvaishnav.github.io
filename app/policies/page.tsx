@@ -18,7 +18,7 @@ export default function PoliciesPage() {
       <hr className="collection-sep" aria-hidden="true" />
 
       <article className="policy-page">
-        <p className="policy-updated">Last updated: September 25, 2026</p>
+        <p className="policy-updated">Last updated: December 19, 2026</p>
 
         <section>
           <h3>Purpose of this website</h3>
@@ -88,6 +88,19 @@ export default function PoliciesPage() {
             similar technologies as described in Google&apos;s privacy policies.
             External websites and services linked from this site operate under
             their own terms and privacy practices.
+          </p>
+          <p>
+            Posts in the Library have a comments section powered by{" "}
+            <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">
+              giscus
+            </a>
+            , which stores comments and reactions as public GitHub Discussions.
+            When a post loads, your browser connects to giscus.app and GitHub,
+            which can see your IP address and other standard request details.
+            Commenting requires signing in with GitHub, and comments, reactions,
+            and your GitHub username are public. Sign-in is handled by GitHub and
+            I never see your password. I may delete comments that are spam or
+            abusive. See the privacy policies of giscus and GitHub for details.
           </p>
         </section>
 

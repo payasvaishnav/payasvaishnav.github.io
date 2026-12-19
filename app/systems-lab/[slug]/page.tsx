@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/site-header";
+import PostComments from "@/components/post-comments";
 import MermaidDiagram from "@/components/mermaid-diagram";
 import { getAllSystems } from "@/lib/systems";
 import { getSystemArticle } from "@/lib/system-articles";
@@ -43,6 +44,7 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
           <div key={index} dangerouslySetInnerHTML={{ __html: block.content }} />
         ))}
       </article>
+      <PostComments term={`systems-lab/${slug}`} />
     </main>
   );
 }
