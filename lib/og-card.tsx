@@ -14,19 +14,36 @@ export function socialMetadata(imagePath: string) {
 // Mirrors the site's dark theme.
 const COLORS = {
   background: "#161616",
-  foreground: "#ececec",
+  foreground: "#f1f1f1",
   muted: "#8e8e8e",
-  line: "#2e2e2e",
-  accent: "#ef6f67",
+  accent: "#8ab4ff",
 };
 
-function titleSize(title: string) {
-  if (title.length <= 36) return 84;
-  if (title.length <= 64) return 70;
-  return 58;
+/** Cuts text at a word boundary so a long description stays on two lines. */
+function shorten(text: string, max = 130) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max).replace(/\s+\S*$/, "");
+  return `${cut.replace(/[.,;:\s]+$/, "")}\u2026`;
 }
 
-export function renderCard({ eyebrow, title }: { eyebrow: string; title: string }) {
+function titleSize(title: string) {
+  if (title.length <= 28) return 96;
+  if (title.length <= 48) return 80;
+  if (title.length <= 72) return 66;
+  return 56;
+}
+
+type CardProps = {
+  /** Section label above the title, e.g. "Library". */
+  eyebrow: string;
+  title: string;
+  /** Optional muted text under the title, e.g. the post description. */
+  detail?: string;
+  /** Show the name in the top-left corner (off when the title is the name). */
+  showName?: boolean;
+};
+
+export function renderCard({ eyebrow, title, detail, showName = true }: CardProps) {
   return new ImageResponse(
     (
       <div
@@ -36,17 +53,41 @@ export function renderCard({ eyebrow, title }: { eyebrow: string; title: string 
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "76px 88px 64px",
+          position: "relative",
+          padding: "64px 88px 76px 104px",
           background: COLORS.background,
           color: COLORS.foreground,
         }}
       >
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            bottom: 0,
+            width: 16,
+            background: COLORS.accent,
+          }}
+        />
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: showName ? "space-between" : "flex-end",
+            alignItems: "center",
+            fontSize: 28,
+          }}
+        >
+          {showName && <div style={{ display: "flex", fontWeight: 700 }}>Payas Vaishnav</div>}
+          <div style={{ display: "flex", color: COLORS.muted }}>payasvaishnav.github.io</div>
+        </div>
+
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
-              fontSize: 26,
-              letterSpacing: 3,
+              fontSize: 28,
+              letterSpacing: 4,
               textTransform: "uppercase",
               color: COLORS.accent,
             }}
@@ -56,40 +97,32 @@ export function renderCard({ eyebrow, title }: { eyebrow: string; title: string 
           <div
             style={{
               display: "flex",
-              marginTop: 36,
+              marginTop: 24,
               fontSize: titleSize(title),
               fontWeight: 700,
-              lineHeight: 1.12,
-              letterSpacing: -2,
+              lineHeight: 1.06,
+              letterSpacing: -3,
             }}
           >
             {title}
           </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            paddingTop: 28,
-            borderTop: `2px solid ${COLORS.line}`,
-            fontSize: 28,
-          }}
-        >
-          <div style={{ display: "flex", fontWeight: 600 }}>Payas Vaishnav</div>
-          <div style={{ display: "flex", color: COLORS.muted }}>payasvaishnav.github.io</div>
+          {detail && (
+            <div
+              style={{
+                display: "flex",
+                marginTop: 26,
+                maxWidth: 960,
+                fontSize: 30,
+                lineHeight: 1.35,
+                color: COLORS.muted,
+              }}
+            >
+              {shorten(detail)}
+            </div>
+          )}
         </div>
       </div>
     ),
     ogSize,
   );
-}
-
-export function cardDate(date: string) {
-  const parsed = new Date(date);
-  if (Number.isNaN(parsed.getTime())) return "";
-  return parsed
-    .toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-    .toUpperCase();
 }

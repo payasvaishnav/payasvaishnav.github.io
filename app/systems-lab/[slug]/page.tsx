@@ -62,7 +62,11 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
           </aside>
         )}
       </div>
-      <PostShare path={`/systems-lab/${slug}/`} title={article.title} />
+      <PostShare path={`/systems-lab/${slug}/`} title={article.title}
+        eyebrow="Systems Lab"
+        noun="design write-up"
+        description={article.description}
+      />
       <PostComments term={`systems-lab/${slug}`} />
     </main>
   );

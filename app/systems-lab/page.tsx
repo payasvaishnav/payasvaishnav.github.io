@@ -57,7 +57,13 @@ export default function SystemsLabPage() {
           </li>
         ))}
       </ol>
-      <PostShare path="/systems-lab/" title="Systems Lab" />
+      <PostShare
+        path="/systems-lab/"
+        title="Systems Lab"
+        eyebrow="Systems Lab"
+        noun="collection of build logs"
+        description="Hands-on distributed-systems projects with implementation and design writeups."
+      />
     </main>
   );
 }

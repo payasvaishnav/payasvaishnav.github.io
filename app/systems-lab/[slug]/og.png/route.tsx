@@ -16,7 +16,8 @@ export async function GET(
   const system = getAllSystems().find((candidate) => candidate.slug === slug);
 
   return renderCard({
-    eyebrow: system ? `Systems Lab · ${system.technologies.slice(0, 3).join(" · ")}` : "Systems Lab",
+    eyebrow: "Systems Lab",
     title: system?.title ?? "Systems Lab",
+    detail: system?.description,
   });
 }

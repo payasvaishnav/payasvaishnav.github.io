@@ -112,7 +112,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </aside>
         )}
       </div>
-      <PostShare path={`/library/${post.slug}/`} title={post.title} />
+      <PostShare path={`/library/${post.slug}/`} title={post.title}
+        eyebrow="Library"
+        noun="write-up"
+        description={post.description}
+      />
       <PostComments term={`library/${post.slug}`} />
       <SuggestedPost post={suggested} />
     </main>
