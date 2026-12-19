@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     template: "%s | Payas Vaishnav",
   },
   description: "A personal space for systems, projects, and ideas..",
+  alternates: {
+    types: { "application/rss+xml": "/feed.xml" },
+  },
   verification: {
     google: "LOxBeV3HrCctugpOGifIpfOTWQHUJf5GF7nxBS45IwA",
   },
