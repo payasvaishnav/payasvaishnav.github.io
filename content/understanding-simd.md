@@ -2,6 +2,7 @@
 title: Understanding SIMD, Properly
 date: 2026-05-01
 published: true
+tags: [systems, performance]
 type: Original
 description: A first-principles look at SIMD and how modern CPUs actually process data.
 summary: Write-up on SIMD

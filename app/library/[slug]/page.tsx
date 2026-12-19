@@ -3,10 +3,15 @@ import { CalendarDays, Clock3 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllPostSlugs, getAllPosts, getPostBySlug } from "@/lib/blog";
+import { getAllPostSlugs, getAllPosts, getPostBySlug, getSuggestedPost } from "@/lib/blog";
+import { socialMetadata } from "@/lib/og-card";
 import SiteHeader from "@/components/site-header";
 import PostShare from "@/components/post-share";
 import PostComments from "@/components/post-comments";
+import SuggestedPost from "@/components/suggested-post";
+import TableOfContents from "@/components/table-of-contents";
+import ReadingProgress from "@/components/reading-progress";
+import CodeCopyButtons from "@/components/code-copy-buttons";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -36,6 +41,7 @@ export async function generateMetadata({
   return {
     title: matchingPost.title,
     description: matchingPost.description || matchingPost.title,
+    ...socialMetadata(`/library/${slug}/og.png`),
   };
 }
 
@@ -60,8 +66,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const suggested = getSuggestedPost(post.slug);
+  const showToc = post.toc.length >= 3;
+
   return (
     <main className="page">
+      <ReadingProgress />
+      <CodeCopyButtons />
       <SiteHeader />
       <h1 className="blog-post-title">{post.title}</h1>
       <div className="muted post-meta-line" aria-label="Post date and reading time">
@@ -90,12 +101,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </Link>
       </div>
       <hr />
-      <article
-        className="post-content"
-        dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-      />
-      <PostShare slug={post.slug} title={post.title} />
+      <div className={showToc ? "post-layout has-toc" : "post-layout"}>
+        <article
+          className="post-content"
+          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+        />
+        {showToc && (
+          <aside className="post-toc">
+            <TableOfContents items={post.toc} />
+          </aside>
+        )}
+      </div>
+      <PostShare path={`/library/${post.slug}/`} title={post.title} />
       <PostComments term={`library/${post.slug}`} />
+      <SuggestedPost post={suggested} />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteSearch from "@/components/site-search";
 import ThemeToggle from "@/components/theme-toggle";
 
 export default function SiteHeader() {
@@ -18,6 +19,7 @@ export default function SiteHeader() {
             Collection
           </Link>
         </nav>
+        <SiteSearch />
         <ThemeToggle />
       </div>
     </header>

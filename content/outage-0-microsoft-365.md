@@ -2,6 +2,7 @@
 title: "Outage[0]: Microsoft 365"
 date: 2026-12-11
 published: true
+tags: [systems, reliability]
 type: Original
 description: The engineering behind the Microsoft outage, and the lessons in it.
 ---

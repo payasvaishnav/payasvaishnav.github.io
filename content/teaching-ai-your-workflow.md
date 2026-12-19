@@ -2,6 +2,7 @@
 title: Teaching AI Your Engineering Workflow
 date: 2026-06-02
 published: true
+tags: [ai, workflow]
 type: Original
 description: A practical engineering guide to building Skills that actually hold up.
 summary: Write-up on AI-assisted engineering workflows and skills

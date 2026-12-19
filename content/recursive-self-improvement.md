@@ -2,6 +2,7 @@
 title: A Perspective on RSI
 date: 2026-09-25
 published: true
+tags: [ai]
 type: Original
 description: Making sense of recursive self-improvement.
 summary: What recursive self-improvement means and what it does not.

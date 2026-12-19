@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { socialMetadata } from "@/lib/og-card";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -9,12 +10,16 @@ import SiteFooter from "@/components/site-footer";
 import Analytics from "@/components/analytics";
 import NavigationProgress from "@/components/navigation-progress";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.github.io";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Payas Vaishnav",
     template: "%s | Payas Vaishnav",
   },
   description: "A personal space for systems, projects, and ideas..",
+  ...socialMetadata("/og.png"),
   alternates: {
     types: { "application/rss+xml": "/feed.xml" },
   },

@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
 import gfm from "remark-gfm";
+import { addHeadingIds, type TocItem } from "@/lib/headings";
 
 export type BlogPostMeta = {
   slug: string;
@@ -12,14 +13,20 @@ export type BlogPostMeta = {
   published: boolean;
   type?: "Original" | "Curated";
   description?: string;
+  tags: string[];
 };
 
 export type BlogPost = BlogPostMeta & {
   contentHtml: string;
   readingTimeMinutes: number;
+  toc: TocItem[];
 };
 
 const CONTENT_DIRECTORY = path.join(process.cwd(), "content");
+
+function parseTags(value: unknown): string[] {
+  return Array.isArray(value) ? value.map((tag) => String(tag).toLowerCase()) : [];
+}
 
 function getMarkdownBySlug(slug: string): string {
   const fullPath = path.join(CONTENT_DIRECTORY, `${slug}.md`);
@@ -43,6 +50,7 @@ export function getAllPosts(): BlogPostMeta[] {
         published: data.published !== false,
         type: data.type ?? "Original",
         description: String(data.description ?? ""),
+        tags: parseTags(data.tags),
       };
     })
     .filter((post) => post.published)
@@ -68,6 +76,8 @@ export async function getPostBySlug(slug: string): Promise<BlogPost> {
   // whose `href` is protocol-relative or starts with http/https.
   let contentHtml = processed.toString();
   contentHtml = contentHtml.replace(/<a([^>]*?)href="((?:https?:)?\/\/[^"\s]+)"(?![^>]*\btarget=)([^>]*)>/g, '<a$1href="$2"$3 target="_blank" rel="noopener noreferrer">');
+  const headings = addHeadingIds(contentHtml);
+  contentHtml = headings.html;
   const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
   const readingTimeMinutes = Math.max(1, Math.round(wordCount / 200));
 
@@ -78,7 +88,25 @@ export async function getPostBySlug(slug: string): Promise<BlogPost> {
     published: data.published !== false,
     type: data.type ?? "Original",
     description: String(data.description ?? ""),
+    tags: parseTags(data.tags),
     contentHtml,
     readingTimeMinutes,
+    toc: headings.toc,
   };
+}
+
+/**
+ * One post to read next: the one sharing the most tags with this post (newest
+ * wins ties). Falls back to the newest other post when nothing is tagged alike.
+ */
+export function getSuggestedPost(slug: string): BlogPostMeta | null {
+  const others = getAllPosts().filter((post) => post.slug !== slug);
+  const current = getAllPosts().find((post) => post.slug === slug);
+  if (others.length === 0) return null;
+
+  const shared = (post: BlogPostMeta) =>
+    current ? post.tags.filter((tag) => current.tags.includes(tag)).length : 0;
+
+  // `others` is already newest-first, and sort() is stable, so ties keep that order.
+  return [...others].sort((a, b) => shared(b) - shared(a))[0];
 }

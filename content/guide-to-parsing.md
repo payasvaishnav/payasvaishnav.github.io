@@ -2,6 +2,7 @@
 title: What Every Engineer Should Know About Parsing
 date: 2026-05-14
 published: true
+tags: [systems, performance]
 type: Original
 description: A breakdown of parsing and the architectural decisions that shape system performance.
 summary: Write-up on parsing

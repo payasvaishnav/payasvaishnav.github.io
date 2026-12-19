@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import gfm from "remark-gfm";
 import html from "remark-html";
+import { addHeadingIds, type TocItem } from "@/lib/headings";
 import { getAllSystems } from "@/lib/systems";
 
 export type ArticleBlock = {
@@ -43,11 +44,22 @@ export async function getSystemArticle(slug: string) {
   }
   flushHtml();
 
+  // Heading ids must be unique across every block of the page.
+  const usedIds = new Set<string>();
+  const toc: TocItem[] = [];
+  for (const block of blocks) {
+    if (block.type !== "html") continue;
+    const result = addHeadingIds(block.content, usedIds);
+    block.content = result.html;
+    toc.push(...result.toc);
+  }
+
   return {
     title: String(data.title ?? system.title),
     description: String(data.description ?? system.description),
     readingTimeMinutes: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 200)),
     blocks,
+    toc,
     system,
   };
 }

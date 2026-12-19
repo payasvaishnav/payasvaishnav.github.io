@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
+import PostShare from "@/components/post-share";
 import { getAllSystems } from "@/lib/systems";
 
 export const metadata: Metadata = {
@@ -56,6 +57,7 @@ export default function SystemsLabPage() {
           </li>
         ))}
       </ol>
+      <PostShare path="/systems-lab/" title="Systems Lab" />
     </main>
   );
 }

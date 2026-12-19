@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { socialMetadata } from "@/lib/og-card";
 import SiteHeader from "@/components/site-header";
 import PostComments from "@/components/post-comments";
+import PostShare from "@/components/post-share";
+import TableOfContents from "@/components/table-of-contents";
+import ReadingProgress from "@/components/reading-progress";
+import CodeCopyButtons from "@/components/code-copy-buttons";
 import MermaidDiagram from "@/components/mermaid-diagram";
 import { getAllSystems } from "@/lib/systems";
 import { getSystemArticle } from "@/lib/system-articles";
@@ -20,7 +25,11 @@ export async function generateMetadata({ params }: SystemArticlePageProps): Prom
   const { slug } = await params;
   const article = await getSystemArticle(slug);
   if (!article) return { title: "Project Not Found" };
-  return { title: article.title, description: article.description };
+  return {
+    title: article.title,
+    description: article.description,
+    ...socialMetadata(`/systems-lab/${slug}/og.png`),
+  };
 }
 
 export default async function SystemArticlePage({ params }: SystemArticlePageProps) {
@@ -30,6 +39,8 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
 
   return (
     <main className="page">
+      <ReadingProgress />
+      <CodeCopyButtons />
       <SiteHeader />
       <Link href="/systems-lab" className="back-link">← Systems Lab</Link>
       <h1 className="blog-post-title">{article.title}</h1>
@@ -37,13 +48,21 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
         <span>Tech stack:</span> {article.system.technologies.join(" · ")}
       </p>
       <hr />
-      <article className="post-content system-article">
-        {article.blocks.map((block, index) => block.type === "mermaid" ? (
-          <MermaidDiagram key={index} source={block.content} />
-        ) : (
-          <div key={index} dangerouslySetInnerHTML={{ __html: block.content }} />
-        ))}
-      </article>
+      <div className={article.toc.length >= 3 ? "post-layout has-toc" : "post-layout"}>
+        <article className="post-content system-article">
+          {article.blocks.map((block, index) => block.type === "mermaid" ? (
+            <MermaidDiagram key={index} source={block.content} />
+          ) : (
+            <div key={index} dangerouslySetInnerHTML={{ __html: block.content }} />
+          ))}
+        </article>
+        {article.toc.length >= 3 && (
+          <aside className="post-toc">
+            <TableOfContents items={article.toc} />
+          </aside>
+        )}
+      </div>
+      <PostShare path={`/systems-lab/${slug}/`} title={article.title} />
       <PostComments term={`systems-lab/${slug}`} />
     </main>
   );

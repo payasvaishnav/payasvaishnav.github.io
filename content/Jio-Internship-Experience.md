@@ -2,6 +2,7 @@
 title: My Internship Experience at Jio Platforms Ltd
 date: 2026-04-20
 published: true
+tags: [career, internship]
 type: Original
 description: A write-up on my software engineering internship at Jio, sharing my experience, learnings, and key takeaways.
 summary: Journery of my internship at Jio Platforms.

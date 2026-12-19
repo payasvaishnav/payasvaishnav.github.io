@@ -5,16 +5,17 @@ import { Copy } from "lucide-react";
 import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
 
 type PostShareProps = {
-  slug: string;
+  /** Site path of the page being shared, e.g. "/library/my-post/". */
+  path: string;
   title: string;
 };
 
 const SHARE_BASE_URL = "https://payasvaishnav.github.io";
 
-export default function PostShare({ slug, title }: PostShareProps) {
+export default function PostShare({ path, title }: PostShareProps) {
   const [copied, setCopied] = useState(false);
 
-  const postUrl = `${SHARE_BASE_URL}/library/${slug}/`;
+  const postUrl = `${SHARE_BASE_URL}${path}`;
   const encodedPostUrl = encodeURIComponent(postUrl);
   const encodedTitle = encodeURIComponent(title);
 
@@ -29,7 +30,7 @@ export default function PostShare({ slug, title }: PostShareProps) {
   };
 
   return (
-    <section className="post-share" aria-label="Share this post">
+    <section className="post-share" aria-label="Share this page">
       <div className="post-share-row">
         <p className="muted post-share-label">Share it on:</p>
         <div className="post-share-actions">
