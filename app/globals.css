@@ -2246,7 +2246,7 @@ html {
 /* ---------- Share dialog ---------- */
 
 .share-dialog {
-  width: min(640px, calc(100vw - 32px));
+  width: min(680px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   margin: auto;
   padding: 0;
@@ -2450,4 +2450,15 @@ html {
 
 .color-hex input[aria-invalid="true"] {
   border-color: #e5484d;
+}
+
+/* Smaller buttons inside the Share window so the row stays on one line. */
+.share-dialog .post-share-actions {
+  gap: 8px;
+}
+
+.share-dialog .post-share-action {
+  gap: 6px;
+  padding: 5px 9px;
+  font-size: 0.84rem;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Check, Copy, Download, Share2, X } from "lucide-react";
+import { Check, Copy, Download, ImageIcon, Share2, X } from "lucide-react";
 import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import ColorPicker from "@/components/color-picker";
 
@@ -141,6 +141,7 @@ function drawCard(canvas: HTMLCanvasElement, { title, eyebrow, description, acce
 
 const noSubscribe = () => () => {};
 const supportsNativeShare = () => typeof navigator.share === "function";
+const supportsImageCopy = () => typeof ClipboardItem !== "undefined" && !!navigator.clipboard?.write;
 
 function toBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
@@ -153,8 +154,10 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
   const [custom, setCustom] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [imageCopied, setImageCopied] = useState<"idle" | "done" | "failed">("idle");
   // false on the server and during hydration, then the real answer.
   const canNativeShare = useSyncExternalStore(noSubscribe, supportsNativeShare, () => false);
+  const canCopyImage = useSyncExternalStore(noSubscribe, supportsImageCopy, () => false);
 
   const accent = custom ?? preset;
   const postUrl = `${SHARE_BASE_URL}${path}`;
@@ -188,6 +191,23 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
     } catch {
       setCopied(false);
     }
+  }
+
+  async function copyImage() {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    try {
+      // Safari only allows the write if the blob is handed over as a promise.
+      const blob = toBlob(canvas).then((result) => {
+        if (!result) throw new Error("No image");
+        return result;
+      });
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      setImageCopied("done");
+    } catch {
+      setImageCopied("failed");
+    }
+    window.setTimeout(() => setImageCopied("idle"), 1600);
   }
 
   async function downloadCard() {
@@ -324,8 +344,22 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
           <div className="post-share-actions">
             <button type="button" className="post-share-action" onClick={downloadCard}>
               <Download size={14} aria-hidden="true" />
-              Download card
+              Download
             </button>
+            {canCopyImage && (
+              <button type="button" className="post-share-action" onClick={copyImage}>
+                {imageCopied === "done" ? (
+                  <Check size={14} aria-hidden="true" />
+                ) : (
+                  <ImageIcon size={14} aria-hidden="true" />
+                )}
+                {imageCopied === "done"
+                  ? "Image copied"
+                  : imageCopied === "failed"
+                    ? "Use Download"
+                    : "Copy image"}
+              </button>
+            )}
             {linkActions}
             {canNativeShare && (
               <button type="button" className="post-share-action" onClick={nativeShare}>
