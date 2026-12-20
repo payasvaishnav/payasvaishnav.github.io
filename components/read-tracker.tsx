@@ -63,9 +63,9 @@ export function MarkRead({ slug }: { slug: string }) {
   return null;
 }
 
-/** A small green dot next to posts this browser has already opened. */
+/** A small green dot next to posts this browser has already opened (visited). */
 export function ReadDot({ slug }: { slug: string }) {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   if (raw === null || !readList(raw).includes(slug)) return null;
-  return <span className="read-dot" role="img" aria-label="Read" title="Read" />;
+  return <span className="read-dot" role="img" aria-label="Visited" title="Visited" />;
 }

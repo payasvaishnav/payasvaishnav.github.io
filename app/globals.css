@@ -2779,3 +2779,23 @@ html[data-theme="dark"] .egg-snow span {
   border-radius: 999px;
   transform: translateX(-50%);
 }
+
+/* "New" pill */
+.new-badge {
+  margin-left: 8px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  line-height: 1.5;
+}
+
+@media print {
+  .new-badge {
+    display: none !important;
+  }
+}
