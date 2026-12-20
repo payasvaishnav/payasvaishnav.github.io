@@ -11,6 +11,8 @@ import PostComments from "@/components/post-comments";
 import SuggestedPost from "@/components/suggested-post";
 import TableOfContents from "@/components/table-of-contents";
 import MobileToc from "@/components/mobile-toc";
+import { MarkRead } from "@/components/read-tracker";
+import ReadingControls from "@/components/reading-controls";
 import CodeCopyButtons from "@/components/code-copy-buttons";
 
 type BlogPostPageProps = {
@@ -72,6 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <main className="page">
       <CodeCopyButtons />
+      <MarkRead slug={post.slug} />
       <SiteHeader />
       <h1 className="blog-post-title">{post.title}</h1>
       <div className="muted post-meta-line" aria-label="Post date and reading time">
@@ -98,6 +101,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <Link href="/" className="post-author-link">
           Payas Vaishnav
         </Link>
+        <ReadingControls />
       </div>
       <hr />
       {showToc && <MobileToc items={post.toc} />}

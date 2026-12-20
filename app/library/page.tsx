@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/blog";
+import { ReadDot } from "@/components/read-tracker";
 import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default function BlogsPage() {
                   <Link className="post-title" href={`/library/${post.slug}`}>
                     {post.title}
                   </Link>
+                  <ReadDot slug={post.slug} />
                   {/* Removed post.type tag display per request */}
                 </div>
                 {post.description && (

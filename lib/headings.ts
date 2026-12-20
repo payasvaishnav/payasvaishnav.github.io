@@ -51,7 +51,7 @@ export function addHeadingIds(
       used.add(id);
 
       toc.push({ id, text, level: Number(level) as 2 | 3 });
-      return `<h${level} id="${id}">${inner}</h${level}>`;
+      return `<h${level} id="${id}">${inner}<a class="heading-anchor" href="#${id}" aria-label="Link to this section">#</a></h${level}>`;
     },
   );
 
