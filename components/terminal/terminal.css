@@ -3,6 +3,7 @@
   --term-soft: color-mix(in srgb, var(--background) 95%, var(--foreground) 5%);
   --term-strong: color-mix(in srgb, var(--line) 40%, var(--foreground) 60%);
   --eye-x: 0px;
+  --term-bg: var(--background);
   /* stays in the corner, in the margin outside the content column */
   --term-right: 40px;
   --term-bottom: 40px;
@@ -10,6 +11,14 @@
   right: var(--term-right);
   bottom: var(--term-bottom);
   z-index: 900;
+}
+
+html[data-theme="dark"] .term-root {
+  --term-bg: color-mix(in srgb, var(--background) 93%, var(--foreground) 7%);
+}
+
+html[data-theme="dark"] .term-window {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
 }
 
 .term-bot {
@@ -47,10 +56,10 @@
   container-type: inline-size;
   overflow: hidden;
   color: var(--foreground);
-  background: var(--background);
-  border: 1px solid var(--line);
+  background: var(--term-bg);
+  border: 1px solid color-mix(in srgb, var(--line) 60%, var(--foreground) 40%);
   border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
   font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
   font-size: 0.8rem;
   line-height: 1.6;
@@ -116,7 +125,7 @@
   width: 100%;
   height: 100%;
   color: var(--foreground);
-  background: var(--background);
+  background: var(--term-bg);
 }
 
 .term-item {
@@ -165,7 +174,7 @@
   display: flex;
   flex-direction: column;
   padding: 8px 12px 12px;
-  background: var(--background);
+  background: var(--term-bg);
 }
 
 .term-game-bar {
@@ -191,7 +200,7 @@
   left: 50%;
   padding: 6px 12px;
   white-space: nowrap;
-  background: var(--background);
+  background: var(--term-bg);
   border: 1px solid var(--line);
   border-radius: 999px;
   transform: translate(-50%, -50%);

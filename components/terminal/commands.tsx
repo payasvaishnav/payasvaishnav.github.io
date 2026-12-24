@@ -164,7 +164,7 @@ export function Welcome({ run }: { run: (command: string) => void }) {
       <PixelBot />
       <div>
         <span className="term-hi">{greeting()}</span>
-        {"\n"}I&apos;m Bit. Welcome to Payas&apos;s corner of the internet.
+        {"\n"}Welcome to Payas&apos;s corner of the internet.
         {"\n"}Type <button type="button" className="term-link is-inline" onClick={() => run("help")}>help</button>{" "}for options.
       </div>
     </div>
