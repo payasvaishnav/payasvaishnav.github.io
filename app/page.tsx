@@ -1,3 +1,4 @@
+import LifeLine from "@/components/life/life-line";
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
 import WinterSnow from "@/components/winter-snow";
@@ -58,11 +59,7 @@ export default function Home() {
             systems are what keep me up at night. Mostly C++ and Python, some Go and Java, across Kafka,
             Docker, Kubernetes, and AWS. I work alongside Claude and Codex for most of my work.
           </p>
-          <p>
-            <strong>life.</strong>{" "}I play the tabla and ukulele, follow geopolitics closely, and enjoy a
-            wide range of sports both as a player and a spectator. I am drawn to startups and entrepreneurship,
-            and spend a fair bit of time thinking about markets, investing, and personal finance.
-          </p>
+          <LifeLine />
         </div>
 
       </section>

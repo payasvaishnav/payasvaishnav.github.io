@@ -1,0 +1,136 @@
+.life {
+  position: relative;
+}
+
+.life-word {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--muted);
+  cursor: pointer;
+}
+
+.life-word:hover,
+.life-word:focus-visible,
+.life-word[aria-expanded="true"] {
+  border-bottom: 1px solid var(--foreground);
+}
+
+.life-card {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px 8px;
+  background: color-mix(in srgb, var(--background) 93%, var(--foreground) 7%);
+  border: 1px solid color-mix(in srgb, var(--line) 60%, var(--foreground) 40%);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.life-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.life-close:hover {
+  color: var(--foreground);
+}
+
+.life-help {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* black and white drawing, the same in both themes */
+.life-art {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  stroke: #111;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+html[data-theme="dark"] .life-art {
+  stroke: #bbb;
+}
+
+.art-body { fill: #3a3a3a; }
+.art-strap { fill: none; }
+.art-strap path { stroke: #d8d8d8; }
+.art-block { fill: #bdbdbd; }
+.art-rim { fill: #9a9a9a; }
+.art-head { fill: #f4f4f4; }
+.art-ink { fill: #111; }
+.art-wood { fill: #f4f4f4; }
+.art-neck { fill: #3a3a3a; }
+.art-peg { fill: #bdbdbd; }
+.art-fret { stroke: #d8d8d8; }
+.art-hole { fill: #111; }
+
+.art-zone,
+.art-string {
+  cursor: pointer;
+  outline: none;
+}
+
+.art-zone:hover > ellipse,
+.art-zone:focus-visible > ellipse {
+  filter: brightness(1.12);
+}
+
+/* wide invisible line so thin strings are easy to hit */
+.art-reach {
+  stroke: transparent;
+  stroke-width: 7;
+}
+
+.art-wire {
+  stroke: #8a8a8a;
+  stroke-width: 1.4;
+}
+
+.art-string:hover .art-wire,
+.art-string:focus-visible .art-wire {
+  stroke-width: 2.6;
+}
+
+.life-keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.life-keys kbd {
+  min-width: 18px;
+  font: inherit;
+  font-size: 0.68rem;
+  line-height: 16px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+
+/* no keyboard to mention on touch screens */
+@media (hover: none) {
+  .life-keys {
+    display: none;
+  }
+}
