@@ -37,6 +37,9 @@ function unquote(value: string) {
   return value.startsWith("'") ? value.slice(1, -1).replace(/''/g, "'") : value;
 }
 
+// A tag with characters that mean something in YAML is quoted, or it would break the build.
+const yamlTag = (tag: string) => (/^\w[\w +.-]*#*$/.test(tag) ? tag : JSON.stringify(tag));
+
 const lineKey = (line: string) => /^([A-Za-z_][\w-]*):/.exec(line)?.[1];
 
 function readFields(lines: string[]): Fields {
@@ -49,7 +52,7 @@ function readFields(lines: string[]): Fields {
     date: unquote(get("date") ?? ""),
     description: unquote(get("description") ?? ""),
     summary: unquote(get("summary") ?? ""),
-    tags: (get("tags") ?? "").replace(/^\[|\]$/g, ""),
+    tags: (get("tags") ?? "").replace(/^\[|\]$/g, "").split(",").map((tag) => unquote(tag.trim())).join(", "),
     type: unquote(get("type") ?? "Original"),
     // Same rule as the site: published unless it says false.
     published: get("published") !== "false",
@@ -67,7 +70,7 @@ const write: { [K in keyof Fields]: (value: Fields[K]) => string } = {
   title: (value) => JSON.stringify(value),
   date: (value) => value,
   published: (value) => String(value),
-  tags: (value) => `[${value.split(",").map((tag) => tag.trim()).filter(Boolean).join(", ")}]`,
+  tags: (value) => `[${value.split(",").map((tag) => tag.trim()).filter(Boolean).map(yamlTag).join(", ")}]`,
   type: (value) => value,
   description: (value) => JSON.stringify(value),
   summary: (value) => JSON.stringify(value),

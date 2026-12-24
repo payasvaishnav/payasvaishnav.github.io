@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { backUpImage, backedUpImages, clearImageBackup } from "./image-backup";
 import { commit, listPosts, readFile, type Change } from "./github";
 import MarkdownEditor, { uploadChanges, type Pending } from "./markdown-editor";
 import { blankPost, parsePost, serializePost, slugify, type Fields, type Parsed } from "./post";
@@ -59,7 +60,24 @@ export default function Posts({ token, setDirty: report }: SectionProps) {
     }
   }, [draft, dirty]);
 
+  // Storage may be blocked or full; the text backup and the warning on leaving still apply.
+  useEffect(() => {
+    if (dirty) pending.forEach((image) => backUpImage(image).catch(() => {}));
+  }, [pending, dirty]);
+
+  async function restore(saved: Draft) {
+    const images = await backedUpImages().catch(() => []);
+    show({ ...saved, from: saved.from ?? (saved.sha ? saved.slug : null), live: saved.live ?? false }, true);
+    setPending(
+      images
+        .filter((image) => saved.body.includes(image.path.slice("public".length)))
+        .map((image) => ({ ...image, url: URL.createObjectURL(image.blob) })),
+    );
+    setBackup(null);
+  }
+
   function forgetBackup() {
+    clearImageBackup().catch(() => {});
     window.localStorage.removeItem(BACKUP_KEY);
     setBackup(null);
   }
@@ -164,8 +182,8 @@ export default function Posts({ token, setDirty: report }: SectionProps) {
         </header>
         {backup && (
           <div className="cp-banner">
-            <span>Unsaved work: <b>{backup.fields.title || "an untitled post"}</b>. Images in it need adding again.</span>
-            <button type="button" onClick={() => { show({ ...backup, from: backup.from ?? (backup.sha ? backup.slug : null), live: backup.live ?? false }, true); setBackup(null); }}>Continue writing</button>
+            <span>Unsaved work: <b>{backup.fields.title || "an untitled post"}</b>.</span>
+            <button type="button" onClick={() => restore(backup)}>Continue writing</button>
             <button type="button" className="cp-link" onClick={forgetBackup}>Discard</button>
           </div>
         )}

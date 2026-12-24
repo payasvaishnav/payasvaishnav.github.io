@@ -1,4 +1,4 @@
-import systems from "@/data/systems.json";
+import registry from "@/data/systems.json";
 
 export type SystemResource = {
   label: string;
@@ -13,9 +13,13 @@ export type SystemProject = {
   resources: SystemResource[];
 };
 
+// Typed here, so the build still works when the list is empty.
+const systems: { slug: string; title: string; description: string; technologies: string[]; repo?: string; published?: boolean }[] = registry;
+
 /** Every registered write-up, drafts included: only for listing the routes to build. */
 export function getSystemSlugs(): string[] {
-  return systems.map((system) => system.slug);
+  // A static export needs at least one path; "none" just renders "not found".
+  return systems.length ? systems.map((system) => system.slug) : ["none"];
 }
 
 export function getAllSystems(): SystemProject[] {
