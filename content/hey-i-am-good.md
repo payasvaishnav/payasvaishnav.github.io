@@ -6,4 +6,4 @@ tags: []
 type: Original
 published: false
 ---
-![pfp](/uploads/hey-i-am-good/pfp-my1ptvc9.webp)
+![pfp](/uploads/hey-i-am-good/pfp-my1q8o13.webp)
