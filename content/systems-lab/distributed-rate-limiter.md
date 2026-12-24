@@ -15,7 +15,7 @@ The result is a locally reproducible FastAPI service backed by Redis, with an ex
 
 Docker Compose runs one FastAPI container and one Redis instance. An optional second API container uses the same Redis connection. Separate Compose profiles contain tests and isolated memory, persistence, and replication labs; those lab instances are outside the application's request path.
 
-```mermaid
+```mermaid Local architecture: both API instances enforce one Redis-backed quota.
 flowchart TB
     C["Caller or local load generator"]
     subgraph API["Local Docker Compose: API processes"]

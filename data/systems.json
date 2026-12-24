@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "distributed-rate-limiter",
+    "title": "Distributed Rate Limiter",
+    "description": "An exact Redis-backed rolling quota, explored through concurrency, timeout, eviction, and recovery experiments.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Redis",
+      "Docker Compose"
+    ],
+    "repo": "https://github.com/payasvaishnav/syslab-distributed-rate-limiter",
+    "published": true
+  },
+  {
+    "slug": "webhook-delivery-system",
+    "title": "Webhook Delivery System",
+    "description": "At-least-once webhook delivery on Go and PostgreSQL, with a lease-based queue, HMAC signing and backoff retries.",
+    "technologies": [
+      "Go",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "repo": "https://github.com/payasvaishnav/syslab-webhook-delivery-system",
+    "published": true
+  }
+]

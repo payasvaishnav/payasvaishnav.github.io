@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import site from "@/data/site.json";
 
 const REPO = "payasvaishnav/payasvaishnav.github.io";
 const REPO_ID = process.env.NEXT_PUBLIC_GISCUS_REPO_ID;
@@ -28,7 +29,7 @@ export default function PostComments({ term }: { term: string }) {
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || !REPO_ID || !CATEGORY_ID) return;
+    if (!container || !REPO_ID || !CATEGORY_ID || !site.features.comments) return;
 
     const script = document.createElement("script");
     script.src = "https://giscus.app/client.js";
@@ -62,7 +63,7 @@ export default function PostComments({ term }: { term: string }) {
     };
   }, [term]);
 
-  if (!REPO_ID || !CATEGORY_ID) return null;
+  if (!REPO_ID || !CATEGORY_ID || !site.features.comments) return null;
 
   return (
     <section className="post-comments" aria-label="Comments">

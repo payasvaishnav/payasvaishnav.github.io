@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { X } from "lucide-react";
 import { STRINGS, Tabla, Ukulele } from "./instruments";
 import { BOLS, pluck } from "./sounds";
@@ -11,7 +11,7 @@ type Instrument = "tabla" | "ukulele";
 const CARD_WIDTH = 290;
 const TABLA_KEYS: Record<string, keyof typeof BOLS> = { d: "dha", h: "dhin", n: "na", t: "tin", g: "ge" };
 
-export default function LifeLine() {
+export default function LifeLine({ text, playable }: { text: string; playable: boolean }) {
   const [open, setOpen] = useState<{ what: Instrument; style: CSSProperties } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -79,9 +79,11 @@ export default function LifeLine() {
   return (
     <div className="life" ref={rootRef}>
       <p>
-        <strong>life.</strong>{" "}I play the {word("tabla")} and {word("ukulele")}, follow geopolitics closely, and enjoy a
-        wide range of sports both as a player and a spectator. I am drawn to startups and entrepreneurship,
-        and spend a fair bit of time thinking about markets, investing, and personal finance.
+        <strong>life.</strong>{" "}
+        {/* The instruments' names in the text become the buttons that open them. */}
+        {text.split(/\b(tabla|ukulele)\b/).map((part, index) =>
+          playable && index % 2 ? <Fragment key={index}>{word(part as Instrument)}</Fragment> : part,
+        )}
       </p>
 
       {open && (

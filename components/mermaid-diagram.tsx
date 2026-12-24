@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 
-export default function MermaidDiagram({ source }: { source: string }) {
+export default function MermaidDiagram({ source, caption }: { source: string; caption?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const [svg, setSvg] = useState("");
 
@@ -33,13 +33,13 @@ export default function MermaidDiagram({ source }: { source: string }) {
         <div
           className="system-diagram-svg"
           role="img"
-          aria-label="Two local FastAPI instances share Redis quota state and time, and emit process-local metrics and logs."
+          aria-label={caption ?? "Diagram"}
           dangerouslySetInnerHTML={{ __html: svg }}
         />
       ) : (
         <pre><code>{source}</code></pre>
       )}
-      <figcaption>Local architecture: both API instances enforce one Redis-backed quota.</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

@@ -9,7 +9,7 @@ import TableOfContents from "@/components/table-of-contents";
 import MobileToc from "@/components/mobile-toc";
 import CodeCopyButtons from "@/components/code-copy-buttons";
 import MermaidDiagram from "@/components/mermaid-diagram";
-import { getAllSystems } from "@/lib/systems";
+import { getSystemSlugs } from "@/lib/systems";
 import { getSystemArticle } from "@/lib/system-articles";
 
 type SystemArticlePageProps = { params: Promise<{ slug: string }> };
@@ -18,7 +18,7 @@ export const dynamicParams = false;
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return getAllSystems().map(({ slug }) => ({ slug }));
+  return getSystemSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: SystemArticlePageProps): Promise<Metadata> {
@@ -51,7 +51,7 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
       <div className={article.toc.length >= 3 ? "post-layout has-toc" : "post-layout"}>
         <article className="post-content system-article">
           {article.blocks.map((block, index) => block.type === "mermaid" ? (
-            <MermaidDiagram key={index} source={block.content} />
+            <MermaidDiagram key={index} source={block.content} caption={block.caption} />
           ) : (
             <div key={index} dangerouslySetInnerHTML={{ __html: block.content }} />
           ))}

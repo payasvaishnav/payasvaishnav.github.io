@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Desk from "@/components/desk/desk";
+import ControlPlane from "@/components/control-plane/control-plane";
 
 export const metadata: Metadata = {
-  title: "Desk",
+  title: "Control Plane",
   robots: { index: false, follow: false },
 };
 
@@ -19,11 +19,11 @@ const POLICY = [
   "form-action 'self'",
 ].join("; ");
 
-export default function DeskPage() {
+export default function ControlPlanePage() {
   return (
     <>
       {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={POLICY} />}
-      <Desk />
+      <ControlPlane />
     </>
   );
 }

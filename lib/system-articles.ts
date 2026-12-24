@@ -10,6 +10,7 @@ import { getAllSystems } from "@/lib/systems";
 export type ArticleBlock = {
   type: "html" | "mermaid";
   content: string;
+  caption?: string;
 };
 
 export async function getSystemArticle(slug: string) {
@@ -37,7 +38,8 @@ export async function getSystemArticle(slug: string) {
   for (const node of tree.children) {
     if (node.type === "code" && node.lang === "mermaid") {
       flushHtml();
-      blocks.push({ type: "mermaid", content: node.value });
+      // The text after ```mermaid on the same line is the caption.
+      blocks.push({ type: "mermaid", content: node.value, caption: node.meta ?? undefined });
     } else {
       pending.push(node);
     }

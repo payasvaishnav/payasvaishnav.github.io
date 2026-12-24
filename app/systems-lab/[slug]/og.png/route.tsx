@@ -1,11 +1,11 @@
-import { getAllSystems } from "@/lib/systems";
+import { getAllSystems, getSystemSlugs } from "@/lib/systems";
 import { renderCard } from "@/lib/og-card";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getAllSystems().map(({ slug }) => ({ slug }));
+  return getSystemSlugs().map((slug) => ({ slug }));
 }
 
 export async function GET(

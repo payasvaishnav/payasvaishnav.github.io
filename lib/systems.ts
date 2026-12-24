@@ -1,3 +1,5 @@
+import systems from "@/data/systems.json";
+
 export type SystemResource = {
   label: string;
   href?: string;
@@ -11,41 +13,22 @@ export type SystemProject = {
   resources: SystemResource[];
 };
 
-const systems: SystemProject[] = [
-  {
-    slug: "distributed-rate-limiter",
-    title: "Distributed Rate Limiter",
-    description: "An exact Redis-backed rolling quota, explored through concurrency, timeout, eviction, and recovery experiments.",
-    technologies: ["Python", "FastAPI", "Redis", "Docker Compose"],
-    resources: [
-      {
-        label: "Writeup",
-        href: "/systems-lab/distributed-rate-limiter",
-      },
-      {
-        label: "Implementation",
-        href: "https://github.com/payasvaishnav/syslab-distributed-rate-limiter",
-      },
-    ],
-  },
-  {
-    slug: "webhook-delivery-system",
-    title: "Webhook Delivery System",
-    description: "At-least-once webhook delivery on Go and PostgreSQL, with a lease-based queue, HMAC signing and backoff retries.",
-    technologies: ["Go", "PostgreSQL", "Docker"],
-    resources: [
-      {
-        label: "Writeup",
-        href: "/systems-lab/webhook-delivery-system",
-      },
-      {
-        label: "Implementation",
-        href: "https://github.com/payasvaishnav/syslab-webhook-delivery-system",
-      },
-    ],
-  },
-];
+/** Every registered write-up, drafts included: only for listing the routes to build. */
+export function getSystemSlugs(): string[] {
+  return systems.map((system) => system.slug);
+}
 
 export function getAllSystems(): SystemProject[] {
-  return systems;
+  return systems
+    .filter((system) => system.published !== false)
+    .map(({ slug, title, description, technologies, repo }) => ({
+      slug,
+      title,
+      description,
+      technologies,
+      resources: [
+        { label: "Writeup", href: `/systems-lab/${slug}` },
+        ...(repo ? [{ label: "Implementation", href: repo }] : []),
+      ],
+    }));
 }

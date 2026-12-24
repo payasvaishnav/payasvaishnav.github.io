@@ -1,0 +1,5 @@
+**work.** I previously interned at [Visa](https://www.visa.co.in/) as a Systems Architect Intern and at [Jio Platforms](https://www.jio.com) as an SDE Intern. I also build a bunch of things on the side.
+
+**acads.** I am pursuing Computer Engineering at Pandit Deendayal Energy University. I tend to dig into a lot of things and go deep on them. Distributed systems, infrastructure, and cloud are where most of that energy goes. I also enjoy competitive programming and have been active on [Codeforces](https://codeforces.com/profile/psysecboi) and other platforms. As vice-chair of the ACM student chapter I ran competitive programming and other technical initiatives for 100+ students.
+
+**obsessions.** Distributed systems, financial infrastructure, data engineering, agentic systems, GenAI, and security. Reliability, scale, and how data moves through large systems are what keep me up at night. Mostly C++ and Python, some Go and Java, across Kafka, Docker, Kubernetes, and AWS. I work alongside Claude and Codex for most of my work.

@@ -1,11 +1,12 @@
-const TWITTER_URL = "https://x.com/payasvaishnav";
-const LINKEDIN_URL = "https://linkedin.com/in/payasv";
-const EMAIL_URL = "mailto:replypkv@gmail.com";
+import site from "@/data/site.json";
+
+const { message, twitter: TWITTER_URL, linkedin: LINKEDIN_URL, email } = site.ticker;
+const EMAIL_URL = `mailto:${email}`;
 
 function TickerMessage({ duplicate = false }: { duplicate?: boolean }) {
   return (
     <span className="contact-ticker-message" aria-hidden={duplicate || undefined}>
-      <span>Have an opportunity or want to discuss something?</span>
+      <span>{message}</span>
       <a href={TWITTER_URL} target="_blank" rel="noopener noreferrer" tabIndex={duplicate ? -1 : undefined}>
         DM on Twitter
       </a>

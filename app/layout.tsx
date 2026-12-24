@@ -18,6 +18,7 @@ import Analytics from "@/components/analytics";
 import NavigationProgress from "@/components/navigation-progress";
 import EasterEggs from "@/components/easter-eggs";
 import TerminalBot from "@/components/terminal/terminal-bot";
+import site from "@/data/site.json";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.github.io";
 
@@ -52,13 +53,13 @@ export default function RootLayout({
       <body className={`${inter.variable} ${readable.variable}`}>
         <NavigationProgress />
         <PublicOnly>
-          <EasterEggs />
+          {site.features.easterEggs && <EasterEggs />}
         </PublicOnly>
         {children}
         <PublicOnly>
-          <ContactTicker />
+          {site.features.ticker && <ContactTicker />}
           <SiteFooter />
-          <TerminalBot />
+          {site.features.terminal && <TerminalBot />}
           <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         </PublicOnly>
       </body>

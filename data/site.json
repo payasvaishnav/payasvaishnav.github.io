@@ -1,0 +1,18 @@
+{
+  "life": "I play the tabla and ukulele, follow geopolitics closely, and enjoy a wide range of sports both as a player and a spectator. I am drawn to startups and entrepreneurship, and spend a fair bit of time thinking about markets, investing, and personal finance.",
+  "ticker": {
+    "message": "Have an opportunity or want to discuss something?",
+    "twitter": "https://x.com/payasvaishnav",
+    "linkedin": "https://linkedin.com/in/payasv",
+    "email": "replypkv@gmail.com"
+  },
+  "features": {
+    "ticker": true,
+    "terminal": true,
+    "instruments": true,
+    "photoMessage": true,
+    "snow": true,
+    "easterEggs": true,
+    "comments": true
+  }
+}

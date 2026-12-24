@@ -2,64 +2,42 @@ import LifeLine from "@/components/life/life-line";
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
 import WinterSnow from "@/components/winter-snow";
+import { getSiteText } from "@/lib/site";
+import site from "@/data/site.json";
 
 
-export default function Home() {
+// Puts each paragraph straight into the page, with no wrapper around the set.
+function Markdown({ html, className }: { html: string; className?: string }) {
+  return [...html.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, inner], index) => (
+    <p key={index} className={className} dangerouslySetInnerHTML={{ __html: inner }} />
+  ));
+}
+
+export default async function Home() {
+  const [intro, about] = await Promise.all([getSiteText("intro"), getSiteText("about")]);
 
   return (
     <main className="page">
-      <WinterSnow />
+      {site.features.snow && <WinterSnow />}
       <SiteHeader />
 
       <section className="intro-copy">
 <div className="intro-top">
           <div className="profile-wrap-small">
             <div className="profile-img-clip">
-              <ProfileImage />
+              <ProfileImage talks={site.features.photoMessage} />
             </div>
           </div>
           <div className="intro-right">
-            <p className="intro-lead">
-              Hey, I&apos;m Payas Vaishnav. I reside in India and am currently enjoying my vacations.
-              I will be joining <a href="https://www.visa.co.in/" target="_blank" rel="noopener noreferrer">Visa</a> soon as a Software Engineer.
-              My work is mostly in distributed systems, infrastructure, financial technology, and writing a lot of code.
-              I learn a lot, whittle at things, and share what I find.
-            </p>
-            <p className="intro-lead">
-              Active on:{" "}
-              <a href="https://x.com/payasvaishnav" target="_blank" rel="noopener noreferrer">payasvaishnav</a> on Twitter;{" "}
-              <a href="https://linkedin.com/in/payasv" target="_blank" rel="noopener noreferrer">payasv</a> on LinkedIn;{" "}
-              <a href="https://github.com/payasvaishnav" target="_blank" rel="noopener noreferrer">payasvaishnav</a> on GitHub
-            </p>
-            <p className="intro-lead">email: <a href="mailto:replypkv@gmail.com">replypkv@gmail.com</a></p>
+            {/* One element per paragraph, so the spacing rules still apply. */}
+            <Markdown html={intro} className="intro-lead" />
           </div>
         </div>
         
 
         <div className="intro-sections">
-          <p>
-            <strong>work.</strong>{" "}I previously interned at{" "}
-            <a href="https://www.visa.co.in/" target="_blank" rel="noopener noreferrer">Visa</a>{" "}
-            as a Systems Architect Intern and at{" "}
-            <a href="https://www.jio.com" target="_blank" rel="noopener noreferrer">Jio Platforms</a>{" "}
-            as an SDE Intern. I also build a bunch of things on the side.
-          </p>
-          <p>
-            <strong>acads.</strong>{" "}I am pursuing Computer Engineering at Pandit Deendayal Energy University.
-            I tend to dig into a lot of things and go deep on them. Distributed systems, infrastructure,
-            and cloud are where most of that energy goes. I also enjoy competitive programming and have been
-            active on{" "}
-            <a href="https://codeforces.com/profile/psysecboi" target="_blank" rel="noopener noreferrer">Codeforces</a>{" "}
-            and other platforms. As vice-chair of the ACM student chapter I ran competitive programming and
-            other technical initiatives for 100+ students.
-          </p>
-          <p>
-            <strong>obsessions.</strong>{" "}Distributed systems, financial infrastructure, data engineering,
-            agentic systems, GenAI, and security. Reliability, scale, and how data moves through large
-            systems are what keep me up at night. Mostly C++ and Python, some Go and Java, across Kafka,
-            Docker, Kubernetes, and AWS. I work alongside Claude and Codex for most of my work.
-          </p>
-          <LifeLine />
+          <Markdown html={about} />
+          <LifeLine text={site.life} playable={site.features.instruments} />
         </div>
 
       </section>

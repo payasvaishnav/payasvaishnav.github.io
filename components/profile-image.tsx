@@ -5,7 +5,7 @@ import Image from "next/image";
 
 const BUBBLE_WIDTH = 150;
 
-export default function ProfileImage() {
+export default function ProfileImage({ talks }: { talks: boolean }) {
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   const timer = useRef(0);
 
@@ -32,7 +32,7 @@ export default function ProfileImage() {
         height={450}
       />
       {/* Covers only the person in the photo, not the wall behind. */}
-      <span
+      {talks && <span
         className="profile-image-hit-area"
         aria-hidden="true"
         onPointerMove={show}
@@ -44,7 +44,7 @@ export default function ProfileImage() {
           // Fingers can't hover, so a tap shows it for a moment.
           if (event.pointerType !== "mouse") timer.current = window.setTimeout(hide, 1600);
         }}
-      />
+      />}
       {at && (
         <span className="profile-image-message" style={{ left: at.x, top: at.y }} aria-hidden="true">
           don&apos;t touch me bro
