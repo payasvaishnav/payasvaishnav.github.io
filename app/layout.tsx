@@ -11,6 +11,7 @@ const readable = Atkinson_Hyperlegible({
   variable: "--font-readable",
   preload: false,
 });
+import PublicOnly from "@/components/public-only";
 import ContactTicker from "@/components/contact-ticker";
 import SiteFooter from "@/components/site-footer";
 import Analytics from "@/components/analytics";
@@ -50,12 +51,16 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${readable.variable}`}>
         <NavigationProgress />
-        <EasterEggs />
+        <PublicOnly>
+          <EasterEggs />
+        </PublicOnly>
         {children}
-        <ContactTicker />
-        <SiteFooter />
-        <TerminalBot />
-        <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        <PublicOnly>
+          <ContactTicker />
+          <SiteFooter />
+          <TerminalBot />
+          <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        </PublicOnly>
       </body>
     </html>
   );
