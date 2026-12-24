@@ -648,37 +648,27 @@ hr {
 .profile-image-hit-area {
   position: absolute;
   inset: 0;
+  /* head, shirt, arms and hands as cropped on the home page; not the podium */
   clip-path: polygon(
-    38% 38%, 48% 38%, 51% 46%, 63% 50%, 76% 53%, 86% 52%,
-    88% 57%, 77% 60%, 64% 57%, 61% 64%, 53% 67%, 42% 65%,
-    34% 61%, 31% 57%, 23% 62%, 20% 59%, 23% 55%, 32% 51%,
-    36% 48%
+    33% 31%, 49% 31%, 50% 45%, 62% 52%, 71% 66%, 99% 63%, 99% 72%, 76% 75%,
+    74% 83%, 18% 83%, 17% 78%, 7% 79%, 7% 68%, 18% 68%, 22% 55%, 34% 46%
   );
 }
 
 .profile-image-message {
-  position: absolute;
-  left: var(--tooltip-x, 50%);
-  top: var(--tooltip-y, 50%);
-  z-index: 1;
+  position: fixed;
+  z-index: 30;
   transform: translate(12px, 14px);
   padding: 6px 10px;
   border: 1px solid color-mix(in srgb, var(--line) 55%, var(--foreground) 45%);
   border-radius: 999px;
   background: color-mix(in srgb, var(--background) 88%, var(--foreground) 12%);
   color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 120ms ease;
-}
-
-.profile-image-message[data-visible="true"] {
-  opacity: 1;
 }
 
 .profile-image {
@@ -1762,6 +1752,7 @@ html[data-theme="dark"] .hire-form-fallback a {
 }
 
 .profile-img-clip {
+  position: relative;
   width: 160px;
   height: 160px;
   border-radius: 10px;
