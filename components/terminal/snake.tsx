@@ -1,0 +1,161 @@
+import { useEffect, useRef, useState } from "react";
+
+const CELL = 16;
+const BEST_KEY = "snake-best";
+
+type Point = { x: number; y: number };
+
+const DIRS: Record<string, Point> = {
+  ArrowUp: { x: 0, y: -1 }, KeyW: { x: 0, y: -1 },
+  ArrowDown: { x: 0, y: 1 }, KeyS: { x: 0, y: 1 },
+  ArrowLeft: { x: -1, y: 0 }, KeyA: { x: -1, y: 0 },
+  ArrowRight: { x: 1, y: 0 }, KeyD: { x: 1, y: 0 },
+};
+
+function readBest() {
+  try {
+    return Number(window.localStorage.getItem(BEST_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export default function Snake({ onDone }: { onDone: (score: number) => void }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [score, setScore] = useState(0);
+  const [best, setBest] = useState(readBest);
+  const [over, setOver] = useState(false);
+  const [round, setRound] = useState(0);
+  const scoreRef = useRef(0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const paint = canvas?.getContext("2d");
+    if (!canvas || !paint) return;
+    canvas.focus();
+
+    const cols = Math.max(Math.floor(canvas.clientWidth / CELL), 8);
+    const rows = Math.max(Math.floor(canvas.clientHeight / CELL), 8);
+    canvas.width = cols * CELL;
+    canvas.height = rows * CELL;
+
+    const same = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
+    const snake: Point[] = [{ x: 4, y: rows >> 1 }, { x: 3, y: rows >> 1 }];
+    let dir: Point = { x: 1, y: 0 };
+    let turns: Point[] = [];
+    let timer = 0;
+    let dead = false;
+
+    function spawn(): Point {
+      const free: Point[] = [];
+      for (let x = 0; x < cols; x += 1) {
+        for (let y = 0; y < rows; y += 1) {
+          if (!snake.some((part) => same(part, { x, y }))) free.push({ x, y });
+        }
+      }
+      return free[Math.floor(Math.random() * free.length)];
+    }
+    let food = spawn();
+
+    function draw() {
+      const style = getComputedStyle(canvas!);
+      paint!.clearRect(0, 0, canvas!.width, canvas!.height);
+      paint!.fillStyle = style.color;
+      snake.forEach((part) => paint!.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2));
+      paint!.fillStyle = style.getPropertyValue("--accent");
+      paint!.beginPath();
+      paint!.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL / 2 - 3, 0, Math.PI * 2);
+      paint!.fill();
+    }
+
+    function tick() {
+      dir = turns.shift() ?? dir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+      const eats = same(head, food);
+      const body = eats ? snake : snake.slice(0, -1);
+      if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || body.some((p) => same(p, head))) {
+        dead = true;
+        setOver(true);
+        return;
+      }
+      snake.unshift(head);
+      if (eats) {
+        scoreRef.current += 1;
+        setScore(scoreRef.current);
+        if (scoreRef.current > readBest()) {
+          setBest(scoreRef.current);
+          try {
+            window.localStorage.setItem(BEST_KEY, String(scoreRef.current));
+          } catch {
+            // storage unavailable: no high score
+          }
+        }
+        food = spawn();
+      } else {
+        snake.pop();
+      }
+      draw();
+      timer = window.setTimeout(tick, Math.max(130 - scoreRef.current * 3, 65));
+    }
+
+    function turn(next: Point) {
+      const from = turns.at(-1) ?? dir;
+      if (turns.length < 3 && next.x !== -from.x && next.y !== -from.y) turns = [...turns, next];
+    }
+
+    function restart() {
+      scoreRef.current = 0;
+      setScore(0);
+      setOver(false);
+      setRound((n) => n + 1);
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Tab") return;
+      // The game owns the keyboard, so nothing reaches the input or closes the window.
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.key === "Escape" || event.code === "KeyQ") onDone(scoreRef.current);
+      else if (event.key === "Enter" && dead) restart();
+      else if (DIRS[event.code]) turn(DIRS[event.code]);
+    }
+
+    let start: Point | null = null;
+    const down = (e: PointerEvent) => {
+      if (dead) restart();
+      start = { x: e.clientX, y: e.clientY };
+    };
+    const up = (e: PointerEvent) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+      turn(Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) });
+    };
+
+    window.addEventListener("keydown", onKeyDown, true);
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointerup", up);
+    draw();
+    timer = window.setTimeout(tick, 600);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("keydown", onKeyDown, true);
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointerup", up);
+    };
+  }, [round, onDone]);
+
+  return (
+    <div className="term-game">
+      <div className="term-game-bar">
+        <span>score {score} · best {best}</span>
+        <button type="button" className="term-link" onClick={() => onDone(score)}>quit (esc)</button>
+      </div>
+      <canvas ref={canvasRef} tabIndex={-1} aria-label="Snake game. Arrow keys or swipe to steer." />
+      {over && <div className="term-game-over">game over · enter or tap to retry</div>}
+    </div>
+  );
+}

@@ -19,7 +19,7 @@ function showToast(message: string) {
   window.setTimeout(() => toast.remove(), 3200);
 }
 
-function snowBurst() {
+export function snowBurst() {
   showToast("You found it. Happy holidays ❄");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

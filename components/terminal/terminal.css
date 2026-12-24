@@ -1,0 +1,433 @@
+/* Floating terminal. Uses the site's own colours, so it follows light/dark. */
+.term-root {
+  --term-soft: color-mix(in srgb, var(--background) 95%, var(--foreground) 5%);
+  --term-strong: color-mix(in srgb, var(--line) 40%, var(--foreground) 60%);
+  --eye-x: 0px;
+  /* stays in the corner, in the margin outside the content column */
+  --term-right: 40px;
+  --term-bottom: 40px;
+  position: fixed;
+  right: var(--term-right);
+  bottom: var(--term-bottom);
+  z-index: 900;
+}
+
+.term-bot {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  color: var(--background);
+  background: var(--foreground);
+  border: 1px solid var(--foreground);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.term-bot:hover,
+.term-bot:focus-visible {
+  transform: translateY(-2px);
+}
+
+.bot-eyes {
+  transform: translate(var(--eye-x), var(--eye-y, 0px));
+}
+
+.term-window {
+  position: absolute;
+  right: 0;
+  bottom: 62px;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--term-w, 460px), calc(100vw - var(--term-right) - 16px));
+  height: min(var(--term-h, 480px), calc(100dvh - var(--term-bottom) - 72px));
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.term-window.is-big {
+  width: min(760px, calc(100vw - var(--term-right) - 16px));
+  height: calc(100dvh - var(--term-bottom) - 72px);
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.term-title {
+  flex: 1;
+}
+
+.term-bar button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.term-bar button:hover {
+  color: var(--foreground);
+  background: var(--term-soft);
+}
+
+.term-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.term-screen {
+  height: 100%;
+  padding: 10px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-matrix {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.term-item {
+  padding-left: 2ch;
+}
+
+.term-welcome {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 4px 0 12px;
+}
+
+.term-pixel {
+  flex: none;
+  fill: var(--foreground);
+}
+
+.term-pixel .px-tip {
+  fill: var(--accent);
+}
+
+.term-pixel .px-eye {
+  animation: term-blink 4s steps(1) infinite;
+}
+
+@keyframes term-blink {
+  96% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-pixel .px-eye {
+    animation: none;
+  }
+}
+
+.term-nocopy {
+  user-select: none;
+}
+
+.term-game {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px 12px;
+  background: var(--background);
+}
+
+.term-game-bar {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 6px;
+}
+
+.term-game canvas {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+  touch-action: none;
+}
+
+.term-game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 6px 12px;
+  white-space: nowrap;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.term-table {
+  margin: 6px 0 8px;
+}
+
+.term-row {
+  display: grid;
+  grid-template-columns: 16ch 1fr;
+  gap: 12px;
+}
+
+.term-row > :first-child {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+/* resize grips: top edge, left edge, top-left corner */
+.term-grip {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  background: none;
+  border: 0;
+  touch-action: none;
+}
+
+.term-grip.is-top {
+  top: 0;
+  right: 0;
+  left: 14px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.term-grip.is-left {
+  top: 14px;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.term-grip.is-corner {
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+}
+
+.term-grip.is-corner::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--muted);
+  border-left: 2px solid var(--muted);
+  border-top-left-radius: 4px;
+}
+
+.term-hi { font-weight: 700; }
+.term-ok { color: #1a8f4c; }
+.term-warn { color: #9a6b00; }
+.term-bad { color: var(--accent); }
+.term-dim, .term-prompt { color: var(--muted); }
+
+html[data-theme="dark"] .term-ok { color: #4cc780; }
+html[data-theme="dark"] .term-warn { color: #d9ab45; }
+
+.term-link {
+  padding: 0;
+  margin-right: 1ch;
+  text-align: left;
+  font: inherit;
+  color: var(--link);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.term-link:hover,
+.term-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.term-input {
+  display: flex;
+  align-items: baseline;
+  gap: 1ch;
+}
+
+.term-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* suggestion drawn behind the input; the monospace font keeps them aligned */
+.term-ghost {
+  position: absolute;
+  inset: 0;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.term-ghost > span:first-child {
+  visibility: hidden;
+}
+
+.term-ghost > span:nth-child(2) {
+  color: var(--muted);
+  opacity: 0.65;
+}
+
+.term-tab {
+  flex: none;
+  padding: 0 5px;
+  font: inherit;
+  font-size: 0.68rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* a real keyboard doesn't need the button */
+@media (hover: hover) {
+  .term-tab {
+    display: none;
+  }
+}
+
+.term-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding-top: 4px;
+}
+
+.term-menu button {
+  padding: 0 4px;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.term-menu button[aria-selected="true"] {
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.term-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--foreground);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .term-root {
+    right: 22px;
+    bottom: 28px;
+  }
+
+  .term-window,
+  .term-window.is-big {
+    position: fixed;
+    right: 8px;
+    left: 8px;
+    bottom: 90px;
+    width: auto;
+    height: min(var(--term-h, 70dvh), calc(100dvh - 102px));
+  }
+
+  .term-grip.is-left,
+  .term-grip.is-corner {
+    display: none;
+  }
+
+  .term-grip.is-top {
+    left: 0;
+    height: 14px;
+  }
+
+  /* 16px stops iOS zooming in on focus */
+  .term-field {
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 1399px) {
+  .term-root {
+    --term-right: 28px;
+    --term-bottom: 32px;
+  }
+}
+
+/* no margin left at all: make room beside (or below) the footer links */
+@media (min-width: 721px) and (max-width: 1399px) {
+  body .site-footer {
+    padding-right: 88px;
+  }
+}
+
+@media (max-width: 720px) {
+  body .site-footer {
+    padding-bottom: 92px;
+  }
+}
+
+@media print {
+  .term-root {
+    display: none;
+  }
+}
+
+.term-link.is-inline {
+  margin-right: 0;
+}

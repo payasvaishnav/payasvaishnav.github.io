@@ -3,6 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+/** Fired for navigations that don't come from clicking a link. */
+export const NAVIGATION_START = "navigation-start";
+
 const trimSlash = (path: string) => path.replace(/\/+$/, "");
 
 export default function NavigationProgress() {
@@ -28,9 +31,17 @@ export default function NavigationProgress() {
       }
     }
 
+    function handleStart() {
+      setFrom(pathname);
+    }
+
+    window.addEventListener(NAVIGATION_START, handleStart);
     // Capture phase, so this runs before Next.js handles the click.
     document.addEventListener("click", handleClick, true);
-    return () => document.removeEventListener("click", handleClick, true);
+    return () => {
+      window.removeEventListener(NAVIGATION_START, handleStart);
+      document.removeEventListener("click", handleClick, true);
+    };
   }, [pathname]);
 
   if (from === null) {

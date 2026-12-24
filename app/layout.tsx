@@ -16,6 +16,7 @@ import SiteFooter from "@/components/site-footer";
 import Analytics from "@/components/analytics";
 import NavigationProgress from "@/components/navigation-progress";
 import EasterEggs from "@/components/easter-eggs";
+import TerminalBot from "@/components/terminal/terminal-bot";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.github.io";
 
@@ -53,6 +54,7 @@ export default function RootLayout({
         {children}
         <ContactTicker />
         <SiteFooter />
+        <TerminalBot />
         <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
       </body>
     </html>
