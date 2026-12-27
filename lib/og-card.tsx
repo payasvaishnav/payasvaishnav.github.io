@@ -39,11 +39,9 @@ type CardProps = {
   title: string;
   /** Optional muted text under the title, e.g. the post description. */
   detail?: string;
-  /** Show the name in the top-left corner (off when the title is the name). */
-  showName?: boolean;
 };
 
-export function renderCard({ eyebrow, title, detail, showName = true }: CardProps) {
+export function renderCard({ eyebrow, title, detail }: CardProps) {
   return new ImageResponse(
     (
       <div
@@ -73,12 +71,12 @@ export function renderCard({ eyebrow, title, detail, showName = true }: CardProp
         <div
           style={{
             display: "flex",
-            justifyContent: showName ? "space-between" : "flex-end",
+            justifyContent: "space-between",
             alignItems: "center",
             fontSize: 28,
           }}
         >
-          {showName && <div style={{ display: "flex", fontWeight: 700 }}>Payas Vaishnav</div>}
+          <div style={{ display: "flex", fontWeight: 700 }}>Payas Vaishnav</div>
           <div style={{ display: "flex", color: COLORS.muted }}>payasvaishnav.github.io</div>
         </div>
 

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Payas Vaishnav",
   },
   description: "A personal space for systems, projects, and ideas..",
-  ...socialMetadata("/og.png"),
+  ...socialMetadata("/share.jpg"),
   alternates: {
     types: { "application/rss+xml": "/feed.xml" },
   },
