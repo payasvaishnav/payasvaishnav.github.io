@@ -2,13 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { getAllPosts } from "@/lib/blog";
+import { getEssays } from "@/lib/thoughts";
 import { getAllSystems } from "@/lib/systems";
 
 export type SearchEntry = {
   title: string;
   description: string;
   url: string;
-  section: "Library" | "Systems Lab";
+  section: "Library" | "Systems Lab" | "Thoughts";
   headings: string[];
 };
 
@@ -52,5 +53,13 @@ export function getSearchEntries(): SearchEntry[] {
     headings: readHeadings("systems-lab", `${system.slug}.md`),
   }));
 
-  return [...posts, ...systems];
+  const essays: SearchEntry[] = getEssays().map((essay) => ({
+    title: essay.title,
+    description: essay.description,
+    url: `/thoughts/${essay.slug}/`,
+    section: "Thoughts",
+    headings: readHeadings("thoughts", `${essay.slug}.md`),
+  }));
+
+  return [...posts, ...systems, ...essays];
 }

@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog";
+import { getEssays } from "@/lib/thoughts";
 
 export const dynamic = "force-static";
 
@@ -14,11 +15,14 @@ function escapeXml(value: string) {
 }
 
 export function GET() {
-  const posts = getAllPosts();
+  const posts = [
+    ...getAllPosts().map((post) => ({ ...post, section: "library" })),
+    ...getEssays().map((essay) => ({ ...essay, section: "thoughts" })),
+  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   const items = posts
     .map((post) => {
-      const url = `${SITE_URL}/library/${post.slug}/`;
+      const url = `${SITE_URL}/${post.section}/${post.slug}/`;
       const parsed = new Date(post.date);
       const pubDate = Number.isNaN(parsed.getTime())
         ? ""

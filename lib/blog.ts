@@ -67,9 +67,8 @@ export function getAllPostSlugs(): string[] {
     .map((fileName) => fileName.replace(/\.md$/, ""));
 }
 
-export async function getPostBySlug(slug: string): Promise<BlogPost> {
-  const markdown = getMarkdownBySlug(slug);
-  const { data, content } = matter(markdown);
+/** Markdown to HTML, with heading ids, a table of contents, and a reading time. */
+export async function renderMarkdown(content: string) {
   const processed = await remark().use(gfm).use(html).process(content);
   // Add target and rel attributes to external links so they open in a new tab.
   // We only modify anchors without an existing `target` attribute and
@@ -81,6 +80,13 @@ export async function getPostBySlug(slug: string): Promise<BlogPost> {
   const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
   const readingTimeMinutes = Math.max(1, Math.round(wordCount / 200));
 
+  return { contentHtml, readingTimeMinutes, toc: headings.toc };
+}
+
+export async function getPostBySlug(slug: string): Promise<BlogPost> {
+  const markdown = getMarkdownBySlug(slug);
+  const { data, content } = matter(markdown);
+
   return {
     slug,
     title: String(data.title ?? slug),
@@ -89,9 +95,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost> {
     type: data.type ?? "Original",
     description: String(data.description ?? ""),
     tags: parseTags(data.tags),
-    contentHtml,
-    readingTimeMinutes,
-    toc: headings.toc,
+    ...(await renderMarkdown(content)),
   };
 }
 

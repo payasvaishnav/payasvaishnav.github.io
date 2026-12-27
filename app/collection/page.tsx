@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { getAllProjects } from "@/lib/projects";
 
@@ -22,21 +23,27 @@ export default function CollectionPage() {
       {projects.length === 0 ? (
         <p className="muted">Projects will be added soon :)</p>
       ) : (
-        <ul className="project-list project-list-detailed">
+        <ul className="card-list" role="list">
           {projects.map((project) => (
-            <li key={project.title} className="project-item">
-              <div className="project-heading">
-                <a href={project.href} className="project-title project-title-link" target={project.external ? "_blank" : undefined} rel={project.external ? "noopener noreferrer" : undefined}>
-                  {project.title}
-                </a>
-                {!project.label && (
-                  <span className="project-technologies" aria-label={`${project.title} technologies`}>
-                    {project.technologies.join(" / ")}
-                  </span>
-                )}
+            <li key={project.title} className="card">
+              <div className="card-text">
+                <p>
+                  {/* Stretched over the whole card in CSS. */}
+                  <Link
+                    href={project.href}
+                    className="card-title"
+                    target={project.external ? "_blank" : undefined}
+                    rel={project.external ? "noopener noreferrer" : undefined}
+                  >
+                    {project.title}
+                  </Link>
+                </p>
+                <p>{project.description}</p>
               </div>
-              {project.label && <p className="project-label">{project.label}</p>}
-              <p className="project-description">{project.description}</p>
+              <div className="card-foot">
+                <span>{project.label ?? project.technologies.join(" / ")}</span>
+                <span aria-hidden="true">{project.external ? "Visit ↗" : "Open →"}</span>
+              </div>
             </li>
           ))}
         </ul>

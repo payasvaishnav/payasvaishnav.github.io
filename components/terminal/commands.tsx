@@ -41,6 +41,7 @@ const LINKS = [
 export const PAGES: Record<string, string> = {
   home: "/",
   library: "/library/",
+  thoughts: "/thoughts/",
   "systems-lab": "/systems-lab/",
   lab: "/systems-lab/",
   collection: "/collection/",
@@ -245,7 +246,8 @@ export async function execute(input: string, ctx: Context) {
 
     case "ls": {
       const entries = await ctx.entries();
-      for (const section of ["Library", "Systems Lab"]) {
+      for (const section of ["Library", "Systems Lab", "Thoughts"]) {
+        if (!entries.some((entry) => entry.section === section)) continue;
         ctx.print(tone("warn", `~/${section.toLowerCase().replace(" ", "-")}`));
         entries
           .filter((entry) => entry.section === section)

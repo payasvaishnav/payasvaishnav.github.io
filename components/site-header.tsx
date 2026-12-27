@@ -15,6 +15,9 @@ export default function SiteHeader() {
           <Link href="/library" className="top-link">
             Library
           </Link>
+          <Link href="/thoughts" className="top-link">
+            Thoughts
+          </Link>
           <Link href="/collection" className="top-link">
             Collection
           </Link>

@@ -192,75 +192,6 @@ hr {
   margin: 0 0 10px;
 }
 
-.project-list {
-  margin: 14px 0 0 20px;
-  padding: 0;
-}
-
-.project-list li {
-  margin-bottom: 10px;
-}
-
-.project-title {
-  color: var(--link);
-}
-
-.project-title:hover,
-.project-title:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.12em;
-}
-
-.project-summary,
-.project-description {
-  color: var(--muted);
-}
-
-.project-list-detailed {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 360px));
-  gap: 18px;
-  margin: 24px 0 0;
-}
-
-.project-item {
-  margin: 0 !important;
-  padding: 17px 19px 18px;
-  border: 1px solid color-mix(in srgb, var(--line) 72%, var(--foreground) 28%);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--background) 94%, var(--foreground) 6%);
-}
-
-.project-title-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 1.12rem;
-  font-weight: 600;
-}
-
-.project-heading {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-}
-
-.project-description {
-  margin: 10px 0 0;
-  font-size: 0.88em;
-  font-style: normal;
-  line-height: 1.55;
-}
-
-.project-technologies {
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 0.76rem;
-  letter-spacing: 0.015em;
-}
-
 .post-title {
   text-decoration: none;
 }
@@ -1314,13 +1245,6 @@ html[data-theme="dark"] .hire-form-fallback a {
   font-size: 0.85em;
 }
 
-.project-label {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.78rem;
-}
-
 .system-resources {
   display: flex;
   flex-wrap: wrap;
@@ -2204,6 +2128,28 @@ html {
   }
 }
 
+/* Three nav links no longer fit beside the name: give them their own line. */
+@media (max-width: 560px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .topbar-right {
+    display: contents;
+  }
+
+  .topbar h1 {
+    margin-right: auto;
+  }
+
+  .topbar nav {
+    order: 1;
+    width: 100%;
+    gap: 16px;
+  }
+}
+
 @media (max-width: 360px) {
   .site-name {
     font-size: 1rem;
@@ -2668,6 +2614,98 @@ html[data-read-font="readable"] .post-content code {
     color: rgba(0, 0, 0, 0.06);
     pointer-events: none;
     white-space: nowrap;
+  }
+}
+
+/* A grid of small cards: Thoughts and Collection */
+.card-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 32px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 18px 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  scroll-margin-top: 90px;
+  transition: border-color 0.25s;
+}
+
+.card:hover,
+.card:focus-within,
+.card:target {
+  border-color: var(--muted);
+}
+
+.card-text {
+  max-width: 660px;
+  color: color-mix(in srgb, var(--foreground) 76%, var(--background));
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.card-text > p {
+  margin-bottom: 6px;
+}
+
+.card-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* The opening line leads. */
+.card-text > p:first-child {
+  color: var(--foreground);
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.card-title {
+  color: inherit;
+}
+
+.card-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.card-foot a {
+  position: relative; /* stays clickable above a stretched title link */
+  color: inherit;
+}
+
+.card-foot a:hover,
+.card-foot a:focus-visible,
+.card:hover .card-foot span:last-child {
+  color: var(--foreground);
+}
+
+@media (max-width: 720px) {
+  .card-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 }
 
