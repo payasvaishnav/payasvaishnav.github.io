@@ -1627,7 +1627,7 @@ html[data-theme="dark"] .hire-form-fallback a {
 /* New intro layout */
 .intro-copy {
   margin-top: 18px;
-  font-size: 1.05rem;
+  font-size: 1.01rem;
   line-height: 1.62;
 }
 
@@ -1717,7 +1717,7 @@ html[data-theme="dark"] .hire-form-fallback a {
   }
 
   .intro-copy {
-    font-size: 1rem;
+    font-size: 0.94rem;
   }
 }
 
@@ -3098,6 +3098,7 @@ html[data-focus-idle] .listen-bar:not(:has(:focus-visible)) {
 }
 
 .listen-bar select {
+  flex: none;
   height: 28px;
   padding: 0 4px;
   font: inherit;
@@ -3105,6 +3106,19 @@ html[data-focus-idle] .listen-bar:not(:has(:focus-visible)) {
   background: var(--background);
   border: 1px solid var(--line);
   border-radius: 999px;
+}
+
+/* A message takes its own line, so it never squeezes the buttons. */
+.listen-bar:has(.listen-message:not(:empty)) {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 300px;
+  border-radius: 16px;
+}
+
+.listen-message {
+  flex-basis: 100%;
+  text-align: center;
 }
 
 .listen-message:empty {
@@ -3163,5 +3177,24 @@ html[data-focus-idle] .listen-bar:not(:has(:focus-visible)) {
   .post-content [data-speaking] {
     background: none;
     box-shadow: none;
+  }
+}
+
+/* Small links look the same but take a finger-sized tap. */
+@media (pointer: coarse) {
+  .site-name,
+  .top-link,
+  .back-link,
+  .system-resource,
+  .card-foot a,
+  .site-footer-copy a,
+  .site-footer-socials a {
+    position: relative;
+  }
+
+  :is(.site-name, .top-link, .back-link, .system-resource, .card-foot a, .site-footer-copy a, .site-footer-socials a)::after {
+    content: "";
+    position: absolute;
+    inset: -5px -4px;
   }
 }
