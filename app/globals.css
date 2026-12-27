@@ -69,6 +69,10 @@ html[data-theme="dark"] .winter-snow svg {
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
 html,
 body {
   margin: 0;
