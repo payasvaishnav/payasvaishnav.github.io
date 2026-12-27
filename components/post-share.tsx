@@ -23,7 +23,7 @@ type PostShareProps = {
   description?: string;
 };
 
-const SHARE_BASE_URL = "https://payasvaishnav.github.io";
+const SHARE_BASE_URL = "https://payasvaishnav.xyz";
 const SITE_NAME = "Payas Vaishnav";
 const TWITTER_HANDLE = "@payasvaishnav";
 const LINKEDIN_HANDLE = "@payasv";

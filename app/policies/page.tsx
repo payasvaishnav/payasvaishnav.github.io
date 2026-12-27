@@ -42,8 +42,8 @@ export default function PoliciesPage() {
             Unless another creator or source is clearly credited, I own the
             copyright to all original content that I create and publish on this
             website and on every page under{" "}
-            <a href="https://payasvaishnav.github.io">
-              payasvaishnav.github.io
+            <a href="https://payasvaishnav.xyz">
+              payasvaishnav.xyz
             </a>
             . This applies to content in any form, including, but not limited to,
             articles, write-ups, text, images, graphics, project descriptions,

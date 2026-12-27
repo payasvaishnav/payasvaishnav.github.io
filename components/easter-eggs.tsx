@@ -43,7 +43,7 @@ export function snowBurst() {
 export default function EasterEggs() {
   useEffect(() => {
     console.log(
-      "%cHey, you opened the console 👋%c\nCurious how it's built? Say hi → payasvaishnav.github.io",
+      "%cHey, you opened the console 👋%c\nCurious how it's built? Say hi → payasvaishnav.xyz",
       "font-size:15px;font-weight:700",
       "font-size:12px",
     );

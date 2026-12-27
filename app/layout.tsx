@@ -20,7 +20,7 @@ import EasterEggs from "@/components/easter-eggs";
 import TerminalBot from "@/components/terminal/terminal-bot";
 import site from "@/data/site.json";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.github.io";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.xyz";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

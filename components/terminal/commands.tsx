@@ -325,7 +325,7 @@ export async function execute(input: string, ctx: Context) {
       return ctx.print(
         <>
           {tone("hi", "   ___   ___\n  | _ \\ | _ \\\n  |  _/ |  _/\n  |_|   |_|\n")}
-          {"\n"}host     payasvaishnav.github.io
+          {"\n"}host     payasvaishnav.xyz
           {"\n"}kernel   Next.js on GitHub Pages
           {"\n"}shell    pv-sh 1.0
           {"\n"}posts    {entries.length}

@@ -11,7 +11,7 @@
   {
     "title": "Network Packet Processing Suite",
     "description": "A high-performance network instrumentation and packet-processing system.",
-    "href": "https://payasvaishnav.github.io/Network-Packet-Processing-Suite/",
+    "href": "https://payasvaishnav.xyz/Network-Packet-Processing-Suite/",
     "external": true,
     "technologies": [
       "C++",
