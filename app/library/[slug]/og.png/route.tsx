@@ -16,7 +16,7 @@ export async function GET(
   const post = getAllPosts().find((candidate) => candidate.slug === slug);
 
   return renderCard({
-    eyebrow: "Library",
+    section: "Library",
     title: post?.title ?? "Payas Vaishnav",
     detail: post?.description,
   });

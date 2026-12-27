@@ -16,7 +16,7 @@ export async function GET(
   const system = getAllSystems().find((candidate) => candidate.slug === slug);
 
   return renderCard({
-    eyebrow: "Systems Lab",
+    section: "Systems Lab",
     title: system?.title ?? "Systems Lab",
     detail: system?.description,
   });

@@ -1,9 +1,15 @@
 "use client";
 
+import { Anton, Permanent_Marker } from "next/font/google";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Check, Copy, Download, ImageIcon, Share2, X } from "lucide-react";
 import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import ColorPicker from "@/components/color-picker";
+import { BACKDROPS, CARD, SHADOW, TILT, cardBackground, cardColors, layoutCard } from "@/lib/share-card";
+
+// Only downloaded when the popup opens.
+const anton = Anton({ subsets: ["latin"], weight: "400", preload: false });
+const marker = Permanent_Marker({ subsets: ["latin"], weight: "400", preload: false });
 
 type PostShareProps = {
   /** Site path of the page being shared, e.g. "/library/my-post/". */
@@ -19,124 +25,73 @@ type PostShareProps = {
 
 const SHARE_BASE_URL = "https://payasvaishnav.github.io";
 const SITE_NAME = "Payas Vaishnav";
-const SITE_HOST = "payasvaishnav.github.io";
 const TWITTER_HANDLE = "@payasvaishnav";
 const LINKEDIN_HANDLE = "@payasv";
 
-const ACCENTS = [
-  { name: "Blue", value: "#8ab4ff" },
-  { name: "Mint", value: "#5eead4" },
-  { name: "Amber", value: "#fbbf24" },
-  { name: "Coral", value: "#fb7185" },
-  { name: "Violet", value: "#a78bfa" },
-  { name: "Lime", value: "#a3e635" },
-] as const;
-
 const DEFAULT_CUSTOM = "#ff8a3d";
-const CARD = { width: 1200, height: 630 };
-const COLORS = { background: "#161616", foreground: "#f1f1f1", muted: "#8e8e8e" };
 
-function titleSize(title: string) {
-  if (title.length <= 28) return 96;
-  if (title.length <= 48) return 80;
-  if (title.length <= 72) return 66;
-  return 56;
+type CardContent = { title: string; eyebrow: string; description?: string; backdrop: string };
+
+/** Loads what the card is drawn with: both fonts and the backdrop. */
+async function loadCardParts(backdrop: string, hasDetail: boolean) {
+  const image = new Image();
+  image.src = cardBackground(backdrop, hasDetail);
+  await Promise.all([
+    image.decode(),
+    // A font that fails to load falls back to the next one in its list.
+    document.fonts.load(`40px ${anton.style.fontFamily}`).catch(() => []),
+    document.fonts.load(`40px ${marker.style.fontFamily}`).catch(() => []),
+  ]);
+  return image;
 }
 
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
-  const lines: string[] = [];
-  let line = "";
-  for (const word of text.split(/\s+/)) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && ctx.measureText(next).width > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = next;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-/** At most `max` lines; the last one ends in an ellipsis if text was cut. */
-function clampLines(ctx: CanvasRenderingContext2D, lines: string[], max: number, maxWidth: number) {
-  if (lines.length <= max) return lines;
-  const kept = lines.slice(0, max);
-  let last = kept[max - 1].replace(/[.,;:\s]+$/, "");
-  while (last && ctx.measureText(`${last}\u2026`).width > maxWidth) {
-    last = last.replace(/\s*\S+$/, "");
-  }
-  kept[max - 1] = `${last}\u2026`;
-  return kept;
-}
-
-type CardContent = { title: string; eyebrow: string; description?: string; accent: string };
-
-/** Paints the share card. The same drawing is the preview and the download. */
-function drawCard(canvas: HTMLCanvasElement, { title, eyebrow, description, accent }: CardContent) {
-  const ctx = canvas.getContext("2d") as
-    | (CanvasRenderingContext2D & { letterSpacing?: string })
-    | null;
+/** Paints the share card, the same one link previews show. This drawing is the preview and the download. */
+function drawCard(canvas: HTMLCanvasElement, background: HTMLImageElement, { title, eyebrow, description, backdrop }: CardContent) {
+  const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  canvas.width = CARD.width;
-  canvas.height = CARD.height;
-  const family = getComputedStyle(document.body).fontFamily || "sans-serif";
-  const left = 104;
-  const right = CARD.width - 88;
-  const textWidth = Math.min(right - left, 960);
+  const colors = cardColors(backdrop);
+  const layout = layoutCard(title, description);
 
-  ctx.fillStyle = COLORS.background;
-  ctx.fillRect(0, 0, CARD.width, CARD.height);
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, 0, 16, CARD.height);
-
-  ctx.textBaseline = "top";
-  ctx.letterSpacing = "0px";
-
-  ctx.font = `600 28px ${family}`;
-  ctx.fillStyle = COLORS.foreground;
-  ctx.textAlign = "left";
-  ctx.fillText(SITE_NAME, left, 64);
-
-  ctx.font = `400 28px ${family}`;
-  ctx.fillStyle = COLORS.muted;
-  ctx.textAlign = "right";
-  ctx.fillText(SITE_HOST, right, 64);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(background, 0, 0, CARD.width, CARD.height);
+  ctx.translate(CARD.width / 2, CARD.height / 2);
+  ctx.rotate((TILT * Math.PI) / 180);
+  ctx.translate(-CARD.width / 2, -CARD.height / 2);
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 
-  // The text block is anchored to the bottom: description, then title, then label.
-  let bottom = CARD.height - 76;
+  layout.title.forEach((line, index) => {
+    ctx.font = `400 ${line.size}px ${anton.style.fontFamily}`;
+    ctx.fillStyle = colors.shadow;
+    for (let step = SHADOW; step > 0; step--) ctx.fillText(line.text, line.x + step, line.baseline + step);
+    ctx.fillStyle = index > 0 && index === layout.title.length - 1 ? colors.lastLine : colors.title;
+    ctx.fillText(line.text, line.x, line.baseline);
+  });
 
-  let descLines: string[] = [];
-  const descSize = 30;
-  const descLineHeight = descSize * 1.35;
-  if (description) {
-    ctx.font = `400 ${descSize}px ${family}`;
-    ctx.letterSpacing = "0px";
-    descLines = clampLines(ctx, wrapLines(ctx, description, textWidth), 2, textWidth);
+  ctx.fillStyle = colors.paper;
+  for (const line of layout.detail) {
+    ctx.font = `400 ${line.size}px ${anton.style.fontFamily}`;
+    ctx.fillText(line.text, line.x, line.baseline);
   }
-  const descTop = bottom - descLines.length * descLineHeight;
-  ctx.fillStyle = COLORS.muted;
-  descLines.forEach((line, index) => ctx.fillText(line, left, descTop + index * descLineHeight));
-  if (descLines.length) bottom = descTop - 26;
 
-  const size = titleSize(title);
-  ctx.font = `700 ${size}px ${family}`;
-  ctx.letterSpacing = "-3px";
-  const titleLines = wrapLines(ctx, title, right - left);
-  const titleLineHeight = size * 1.06;
-  const titleTop = bottom - titleLines.length * titleLineHeight;
-  ctx.fillStyle = COLORS.foreground;
-  titleLines.forEach((line, index) =>
-    ctx.fillText(line, left, titleTop + index * titleLineHeight),
-  );
-
-  ctx.font = `400 28px ${family}`;
-  ctx.letterSpacing = "4px";
-  ctx.fillStyle = accent;
-  ctx.fillText(eyebrow.toUpperCase(), left, titleTop - 24 - 30);
+  function tape(text: string, side: "left" | "right", tilt: number) {
+    if (!ctx) return;
+    ctx.font = `400 34px ${marker.style.fontFamily}`;
+    const [width, height] = [ctx.measureText(text).width + 40, 56];
+    ctx.save();
+    ctx.translate(side === "left" ? 52 + width / 2 : 1148 - width / 2, 36 + height / 2);
+    ctx.rotate((tilt * Math.PI) / 180);
+    ctx.fillStyle = colors.ink;
+    ctx.fillRect(-width / 2 + 5, -height / 2 + 5, width, height);
+    ctx.fillStyle = colors.paper;
+    ctx.fillRect(-width / 2, -height / 2, width, height);
+    ctx.fillStyle = colors.ink;
+    ctx.fillText(text, -width / 2 + 20, 12);
+    ctx.restore();
+  }
+  tape(eyebrow.toLowerCase(), "left", -1.5);
+  tape(SITE_NAME.toLowerCase(), "right", 3);
 }
 
 const noSubscribe = () => () => {};
@@ -150,8 +105,9 @@ function toBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
 export default function PostShare({ path, title, eyebrow, noun, description }: PostShareProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [preset, setPreset] = useState<string>(ACCENTS[0].value);
+  const [preset, setPreset] = useState<string>(BACKDROPS[0].value);
   const [custom, setCustom] = useState<string | null>(null);
+  const [opened, setOpened] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [imageCopied, setImageCopied] = useState<"idle" | "done" | "failed">("idle");
@@ -159,7 +115,7 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
   const canNativeShare = useSyncExternalStore(noSubscribe, supportsNativeShare, () => false);
   const canCopyImage = useSyncExternalStore(noSubscribe, supportsImageCopy, () => false);
 
-  const accent = custom ?? preset;
+  const backdrop = custom ?? preset;
   const postUrl = `${SHARE_BASE_URL}${path}`;
   const fileName = `${path.split("/").filter(Boolean).pop() ?? "card"}-card.png`;
 
@@ -172,16 +128,15 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !opened) return;
     let cancelled = false;
-    // Wait for the web font so the card isn't drawn in a fallback face.
-    void document.fonts.ready.then(() => {
-      if (!cancelled) drawCard(canvas, { title, eyebrow, description, accent });
+    void loadCardParts(backdrop, Boolean(description)).then((background) => {
+      if (!cancelled) drawCard(canvas, background, { title, eyebrow, description, backdrop });
     });
     return () => {
       cancelled = true;
     };
-  }, [title, eyebrow, description, accent]);
+  }, [opened, title, eyebrow, description, backdrop]);
 
   async function copyLink() {
     try {
@@ -270,7 +225,10 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
         <button
           type="button"
           className="post-share-action"
-          onClick={() => dialogRef.current?.showModal()}
+          onClick={() => {
+            setOpened(true);
+            dialogRef.current?.showModal();
+          }}
         >
           <Share2 size={14} aria-hidden="true" />
           Share
@@ -301,13 +259,15 @@ export default function PostShare({ path, title, eyebrow, noun, description }: P
 
           <canvas
             ref={canvasRef}
+            width={CARD.width}
+            height={CARD.height}
             className="share-card"
             role="img"
             aria-label={`Share card for ${title}`}
           />
 
           <div className="share-swatches" role="radiogroup" aria-label="Card color">
-            {ACCENTS.map((option) => (
+            {BACKDROPS.map((option) => (
               <button
                 key={option.value}
                 type="button"
