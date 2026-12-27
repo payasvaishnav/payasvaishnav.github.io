@@ -1,3 +1,4 @@
+import FairyLights from "@/components/fairy-lights";
 import LifeLine from "@/components/life/life-line";
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
@@ -20,6 +21,7 @@ export default async function Home() {
     <main className="page">
       {site.features.snow && <WinterSnow />}
       <SiteHeader />
+      {site.features.lights && <FairyLights />}
 
       <section className="intro-copy">
 <div className="intro-top">

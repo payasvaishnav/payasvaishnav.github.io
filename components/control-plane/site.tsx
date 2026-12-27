@@ -21,6 +21,7 @@ const SWITCHES: [string, string][] = [
   ["instruments", "Playable tabla and ukulele"],
   ["photoMessage", "“Don't touch me bro” on the photo"],
   ["snow", "Winter snow"],
+  ["lights", "Festive lights (Dec 15 to Jan 6)"],
   ["easterEggs", "Easter eggs"],
 ];
 

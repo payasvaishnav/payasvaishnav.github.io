@@ -32,39 +32,47 @@ export default async function ThoughtsPage() {
       {entries.length === 0 ? (
         <p className="muted">Will be added soon :)</p>
       ) : (
-        <ul className="card-list" role="list">
-          {entries.map((entry) => (
-            <li key={entry.slug} id={entry.slug} className="card">
-              {entry.title ? (
-                <div className="card-text">
-                  <p>
-                    {/* Stretched over the whole card in CSS. */}
-                    <Link className="card-title" href={`/thoughts/${entry.slug}`}>
-                      {entry.title}
-                    </Link>
-                    <NewBadge date={entry.date} />
-                    <ReadDot slug={`thoughts/${entry.slug}`} />
-                  </p>
-                  {entry.description && <p>{entry.description}</p>}
-                </div>
-              ) : (
-                <div className="card-text" dangerouslySetInnerHTML={{ __html: entry.html }} />
+        <div className="card-list">
+          {/* Two columns, filled left then right, so each card is only as tall as
+              its text. `order` keeps newest first when phones stack them. */}
+          {[0, 1].map((column) => (
+            <ul key={column} className="card-column" role="list">
+              {entries.map((entry, index) =>
+                index % 2 === column ? (
+                  <li key={entry.slug} id={entry.slug} className="card" style={{ order: index }}>
+                    {entry.title ? (
+                      <div className="card-text">
+                        <p>
+                          {/* Stretched over the whole card in CSS. */}
+                          <Link className="card-title" href={`/thoughts/${entry.slug}`}>
+                            {entry.title}
+                          </Link>
+                          <NewBadge date={entry.date} />
+                          <ReadDot slug={`thoughts/${entry.slug}`} />
+                        </p>
+                        {entry.description && <p>{entry.description}</p>}
+                      </div>
+                    ) : (
+                      <div className="card-text" dangerouslySetInnerHTML={{ __html: entry.html }} />
+                    )}
+                    <div className="card-foot">
+                      {/* The date doubles as a link straight to this card. */}
+                      <a href={`#${entry.slug}`}>
+                        {entry.date ? formatThoughtDate(entry.date) : "Link"}
+                      </a>
+                      {entry.title && <span aria-hidden="true">Read →</span>}
+                      {!entry.title && entry.source && (
+                        <a href={entry.source} target="_blank" rel="noopener noreferrer">
+                          On X ↗
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ) : null,
               )}
-              <div className="card-foot">
-                {/* The date doubles as a link straight to this card. */}
-                <a href={`#${entry.slug}`}>
-                  {entry.date ? formatThoughtDate(entry.date) : "Link"}
-                </a>
-                {entry.title && <span aria-hidden="true">Read →</span>}
-                {!entry.title && entry.source && (
-                  <a href={entry.source} target="_blank" rel="noopener noreferrer">
-                    On X ↗
-                  </a>
-                )}
-              </div>
-            </li>
+            </ul>
           ))}
-        </ul>
+        </div>
       )}
     </main>
   );

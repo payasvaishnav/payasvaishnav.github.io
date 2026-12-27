@@ -69,6 +69,123 @@ html[data-theme="dark"] .winter-snow svg {
   }
 }
 
+/* Festive lights (Dec 15 - Jan 6, home page only), hung from the header line */
+.fairy-lights {
+  --glow: #e59a2f;
+  display: none;
+}
+
+html[data-theme="dark"] .fairy-lights {
+  --glow: #ffd596;
+}
+
+html[data-festive] .fairy-lights {
+  position: relative;
+  display: flex;
+  height: 16px;
+}
+
+.fairy-swag {
+  position: relative;
+  flex: 1;
+}
+
+.fairy-swag svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+}
+
+.fairy-swag path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fairy-swag span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -1px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--glow);
+  box-shadow: 0 0 7px 1px color-mix(in srgb, var(--glow) 55%, transparent);
+  transition: background 0.4s, box-shadow 0.4s;
+  animation: fairy-glow var(--d) ease-in-out var(--delay) infinite;
+}
+
+html[data-festive="off"] .fairy-swag span {
+  background: var(--line);
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes fairy-glow {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* The pull cord: a thin line and a small knob, with a roomier area to press */
+.fairy-cord {
+  position: absolute;
+  top: 0;
+  right: -14px;
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.fairy-cord::before,
+.fairy-cord::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--muted);
+}
+
+.fairy-cord::before {
+  top: 0;
+  width: 1px;
+  height: 22px;
+}
+
+.fairy-cord::after {
+  top: 22px;
+  width: 5px;
+  height: 7px;
+  border-radius: 3px;
+}
+
+.fairy-cord:hover::after {
+  background: var(--foreground);
+}
+
+.fairy-cord:active {
+  transform: translateY(4px);
+}
+
+@media (max-width: 720px) {
+  .fairy-swag:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-swag span {
+    animation: none;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -2408,7 +2525,14 @@ html {
 
 .reading-controls {
   position: relative;
+  display: inline-flex;
+  gap: 8px;
   margin-left: 6px;
+}
+
+/* First in the row when there is no author photo to sit beside. */
+.reading-controls:first-child {
+  margin-left: 0;
 }
 
 .reading-toggle {
@@ -2532,6 +2656,23 @@ html[data-read-font="readable"] .post-content {
   letter-spacing: 0.01em;
 }
 
+html[data-read-spacing="wide"] .post-content {
+  line-height: 2;
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+}
+
+html[data-read-spacing="wide"] .post-content p,
+html[data-read-spacing="wide"] .post-content li {
+  margin-bottom: 1.5em;
+}
+
+html[data-read-spacing="wide"] .post-content pre {
+  line-height: 1.6;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
 html[data-read-font="readable"] .post-content pre,
 html[data-read-font="readable"] .post-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -2547,6 +2688,7 @@ html[data-read-font="readable"] .post-content code {
 @media print {
   .topbar,
   .winter-snow,
+  .fairy-lights,
   .contact-ticker,
   .site-footer,
   .nav-progress,
@@ -2627,6 +2769,14 @@ html[data-read-font="readable"] .post-content code {
   margin: 20px 0 32px;
 }
 
+.card-column {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
 .card {
   position: relative;
   display: flex;
@@ -2634,7 +2784,7 @@ html[data-read-font="readable"] .post-content code {
   justify-content: space-between;
   gap: 16px;
   margin: 0;
-  padding: 18px 20px 14px;
+  padding: 20px 22px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
   scroll-margin-top: 90px;
@@ -2651,12 +2801,12 @@ html[data-read-font="readable"] .post-content code {
   max-width: 660px;
   color: color-mix(in srgb, var(--foreground) 70%, var(--background));
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.65;
   text-wrap: pretty;
 }
 
 .card-text > p {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .card-text > :last-child {
@@ -2665,13 +2815,10 @@ html[data-read-font="readable"] .post-content code {
 
 /* The opening line leads. */
 .card-text > p:first-child {
-  color: color-mix(in srgb, var(--foreground) 86%, var(--background));
-  font-size: 1.08rem;
-  font-style: italic;
+  color: color-mix(in srgb, var(--foreground) 90%, var(--background));
+  font-size: 0.98rem;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  line-height: 1.5;
 }
 
 .card-title {
@@ -2707,6 +2854,10 @@ html[data-read-font="readable"] .post-content code {
   .card-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+  }
+
+  .card-column {
+    display: contents;
   }
 }
 
@@ -2827,5 +2978,308 @@ html[data-theme="dark"] .egg-snow span {
 @media print {
   .new-badge {
     display: none !important;
+  }
+}
+
+/* ---------- Focus mode: the title, the article and one small bar ---------- */
+
+html[data-focus] :is(
+  .back-link,
+  .post-meta-line,
+  .post-author,
+  .system-stack,
+  .post-toc,
+  .toc-mobile,
+  .post-share,
+  .post-comments,
+  .post-suggested,
+  .contact-ticker,
+  .site-footer,
+  .term-root
+) {
+  display: none;
+}
+
+/* Out of sight but not display: none, so Ctrl+K can still open the search
+   dialog that lives inside the header. */
+html[data-focus] .topbar {
+  position: absolute;
+  visibility: hidden;
+}
+
+html[data-focus] .search-dialog[open] {
+  visibility: visible;
+}
+
+html[data-focus] .page {
+  max-width: 740px;
+  padding-top: 48px;
+  padding-bottom: 30vh;
+}
+
+html[data-focus] .post-layout.has-toc {
+  display: block;
+}
+
+html[data-focus] .post-content:focus {
+  outline: none;
+}
+
+html[data-focus-text-only] .post-content :is(img, .system-diagram) {
+  display: none;
+}
+
+.post-content[data-dim] :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, table, figure, hr, .code-block) {
+  transition: opacity 0.25s;
+}
+
+.post-content[data-dim] :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, table, figure, hr, .code-block):not(
+  [data-current],
+  [data-current] *,
+  [data-speaking],
+  [data-speaking] *,
+  :has([data-current]),
+  :focus-within,
+  :hover,
+  li *,
+  blockquote *,
+  figure *
+) {
+  opacity: 0.35;
+}
+
+.focus-enter {
+  gap: 6px;
+  width: auto;
+  padding: 0 11px;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.focus-bar {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  white-space: nowrap;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+  transition: opacity 0.3s;
+}
+
+.focus-bar[data-idle]:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.focus-bar .theme-toggle {
+  width: 28px;
+  height: 28px;
+}
+
+.focus-bar .reading-toggle[data-on] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.focus-left {
+  min-width: 5.6em;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.focus-bar .reading-panel {
+  top: auto;
+  right: 0;
+  bottom: calc(100% + 10px);
+  left: 0;
+}
+
+.focus-sounds {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+}
+
+.focus-sounds legend {
+  padding: 0 0 6px;
+  color: var(--muted);
+}
+
+.focus-sounds label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.focus-sounds input,
+.focus-volume input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.focus-volume input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (pointer: coarse) {
+  .focus-bar .reading-toggle,
+  .focus-bar .theme-toggle {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-bar,
+  .post-content[data-dim] * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .focus-bar {
+    display: none;
+  }
+
+  .post-content[data-dim] * {
+    opacity: 1 !important;
+  }
+}
+
+/* ---------- Listen to a post, and continue where you left off ---------- */
+
+/* The row can hold a photo, a name and three buttons: let it wrap on phones. */
+.post-author {
+  flex-wrap: wrap;
+}
+
+.reading-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.post-content [data-speaking] {
+  background: color-mix(in srgb, var(--blue) 14%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 14%, transparent);
+}
+
+.post-content [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.reading-float {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  padding: 7px 9px;
+  font-size: 0.82rem;
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+  transition: opacity 0.3s;
+}
+
+/* Above the focus bar, and fading along with it. */
+html[data-focus] .reading-float {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+html[data-focus-idle] .listen-bar:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reading-float .reading-toggle {
+  flex: none;
+}
+
+.listen-bar select {
+  height: 28px;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.listen-message:empty {
+  display: none;
+}
+
+.resume-go {
+  min-width: 0;
+  padding: 4px 6px 4px 10px;
+  overflow: hidden;
+  font: inherit;
+  color: var(--foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.resume-go span {
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  /* Clear of the terminal bot in the corner. */
+  html:not([data-focus]) .reading-float {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 430px) {
+  .focus-left {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .reading-float .reading-toggle,
+  .listen-bar select {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-float {
+    transition: none;
+  }
+}
+
+@media print {
+  .reading-float {
+    display: none;
+  }
+
+  .post-content [data-speaking] {
+    background: none;
+    box-shadow: none;
   }
 }

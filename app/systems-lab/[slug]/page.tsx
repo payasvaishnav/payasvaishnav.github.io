@@ -7,6 +7,7 @@ import PostComments from "@/components/post-comments";
 import PostShare from "@/components/post-share";
 import TableOfContents from "@/components/table-of-contents";
 import MobileToc from "@/components/mobile-toc";
+import ReadingControls from "@/components/reading/reading-controls";
 import CodeCopyButtons from "@/components/code-copy-buttons";
 import MermaidDiagram from "@/components/mermaid-diagram";
 import { getSystemSlugs } from "@/lib/systems";
@@ -46,6 +47,9 @@ export default async function SystemArticlePage({ params }: SystemArticlePagePro
       <p className="system-stack">
         <span>Tech stack:</span> {article.system.technologies.join(" · ")}
       </p>
+      <div className="post-author">
+        <ReadingControls />
+      </div>
       <hr />
       {article.toc.length >= 3 && <MobileToc items={article.toc} />}
       <div className={article.toc.length >= 3 ? "post-layout has-toc" : "post-layout"}>

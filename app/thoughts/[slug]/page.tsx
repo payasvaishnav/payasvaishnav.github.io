@@ -10,7 +10,7 @@ import PostComments from "@/components/post-comments";
 import TableOfContents from "@/components/table-of-contents";
 import MobileToc from "@/components/mobile-toc";
 import { MarkRead } from "@/components/read-tracker";
-import ReadingControls from "@/components/reading-controls";
+import ReadingControls from "@/components/reading/reading-controls";
 import CodeCopyButtons from "@/components/code-copy-buttons";
 
 type EssayPageProps = { params: Promise<{ slug: string }> };

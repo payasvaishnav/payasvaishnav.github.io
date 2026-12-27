@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import gfm from "remark-gfm";
 import html from "remark-html";
+import { lazyImages } from "@/lib/blog";
 import { addHeadingIds, type TocItem } from "@/lib/headings";
 import { getAllSystems } from "@/lib/systems";
 
@@ -31,7 +32,7 @@ export async function getSystemArticle(slug: string) {
   function flushHtml() {
     if (pending.length === 0) return;
     const section: typeof tree = { type: "root", children: pending };
-    blocks.push({ type: "html", content: processor.stringify(section) });
+    blocks.push({ type: "html", content: lazyImages(processor.stringify(section)) });
     pending = [];
   }
 

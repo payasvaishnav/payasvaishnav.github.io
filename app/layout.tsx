@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { socialMetadata } from "@/lib/og-card";
 import { Inter, Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
@@ -41,6 +40,8 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}try{var rs=localStorage.getItem('read-size'),rf=localStorage.getItem('read-font'),rw=localStorage.getItem('read-spacing');if(rs&&/^[0-4]$/.test(rs)){document.documentElement.dataset.readSize=rs;}if(rf==='readable'){document.documentElement.dataset.readFont=rf;}if(rw==='wide'){document.documentElement.dataset.readSpacing=rw;}}catch(e){}var n=new Date(),m=n.getMonth(),d=n.getDate();if(m===11||m<=1){document.documentElement.dataset.season='winter';}if((m===11&&d>=15)||(m===0&&d<=6)){var l='on';try{if(localStorage.getItem('lights')==='off')l='off';}catch(e){}document.documentElement.dataset.festive=l;}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -49,9 +50,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark';}}catch(e){}try{var rs=localStorage.getItem('read-size'),rf=localStorage.getItem('read-font');if(rs&&/^[0-4]$/.test(rs)){document.documentElement.dataset.readSize=rs;}if(rf==='readable'){document.documentElement.dataset.readFont=rf;}}catch(e){}var m=new Date().getMonth();if(m===11||m<=1){document.documentElement.dataset.season='winter';}})();`}
-        </Script>
+        {/* A plain inline script, so it runs before the first paint. next/script
+            would wait for the bundle: dark mode would flash white on load. */}
+        <script id="theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className={`${inter.variable} ${readable.variable}`}>
         <NavigationProgress />

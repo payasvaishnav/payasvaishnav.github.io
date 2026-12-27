@@ -67,6 +67,11 @@ export function getAllPostSlugs(): string[] {
     .map((fileName) => fileName.replace(/\.md$/, ""));
 }
 
+/** Images load only as the reader gets near them. */
+export function lazyImages(html: string) {
+  return html.replace(/<img /g, '<img loading="lazy" decoding="async" ');
+}
+
 /** Markdown to HTML, with heading ids, a table of contents, and a reading time. */
 export async function renderMarkdown(content: string) {
   const processed = await remark().use(gfm).use(html).process(content);
@@ -75,6 +80,7 @@ export async function renderMarkdown(content: string) {
   // whose `href` is protocol-relative or starts with http/https.
   let contentHtml = processed.toString();
   contentHtml = contentHtml.replace(/<a([^>]*?)href="((?:https?:)?\/\/[^"\s]+)"(?![^>]*\btarget=)([^>]*)>/g, '<a$1href="$2"$3 target="_blank" rel="noopener noreferrer">');
+  contentHtml = lazyImages(contentHtml);
   const headings = addHeadingIds(contentHtml);
   contentHtml = headings.html;
   const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
