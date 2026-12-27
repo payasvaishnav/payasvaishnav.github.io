@@ -7,6 +7,7 @@ import { LIVE_SOON, Message, useTask, type SectionProps } from "./shared";
 const SETTINGS = "data/site.json";
 const INTRO = "content/site/intro.md";
 const ABOUT = "content/site/about.md";
+const AROUND = "content/site/around.md";
 
 type Settings = {
   life: string;
@@ -21,11 +22,10 @@ const SWITCHES: [string, string][] = [
   ["instruments", "Playable tabla and ukulele"],
   ["photoMessage", "“Don't touch me bro” on the photo"],
   ["snow", "Winter snow"],
-  ["lights", "Festive lights (Dec 15 to Jan 6)"],
   ["easterEggs", "Easter eggs"],
 ];
 
-type Loaded = { settings: Settings; intro: string; about: string; shas: Record<string, string> };
+type Loaded = { settings: Settings; intro: string; about: string; around: string; shas: Record<string, string> };
 
 export default function Site({ token, setDirty: report }: SectionProps) {
   const [site, setSite] = useState<Loaded | null>(null);
@@ -35,13 +35,14 @@ export default function Site({ token, setDirty: report }: SectionProps) {
   useEffect(() => report(dirty), [dirty, report]);
 
   useEffect(() => {
-    Promise.all([SETTINGS, INTRO, ABOUT].map((path) => readFile(token, path))).then(
-      ([settings, intro, about]) =>
+    Promise.all([SETTINGS, INTRO, ABOUT, AROUND].map((path) => readFile(token, path))).then(
+      ([settings, intro, about, around]) =>
         setSite({
           settings: JSON.parse(settings.text),
           intro: intro.text,
           about: about.text,
-          shas: { [SETTINGS]: settings.sha, [INTRO]: intro.sha, [ABOUT]: about.sha },
+          around: around.text,
+          shas: { [SETTINGS]: settings.sha, [INTRO]: intro.sha, [ABOUT]: about.sha, [AROUND]: around.sha },
         }),
       fail,
     );
@@ -63,6 +64,7 @@ export default function Site({ token, setDirty: report }: SectionProps) {
         [SETTINGS]: `${JSON.stringify(site.settings, null, 2)}\n`,
         [INTRO]: site.intro.replace(/\n*$/, "\n"),
         [ABOUT]: site.about.replace(/\n*$/, "\n"),
+        [AROUND]: site.around.replace(/\n*$/, "\n"),
       };
       const changes = Object.entries(files).map(([path, text]) => ({ path, text, expect: site.shas[path] }));
       const result = await commit(token, changes, "Update site");
@@ -104,6 +106,9 @@ export default function Site({ token, setDirty: report }: SectionProps) {
             </label>
             <label className="cp-wide">Life (the words tabla and ukulele become the instruments)
               <textarea className="cp-short" value={site.settings.life} onChange={(e) => settings({ life: e.target.value })} />
+            </label>
+            <label className="cp-wide">On this site: what visitors can find
+              <textarea className="cp-short" value={site.around} onChange={(e) => change({ around: e.target.value })} />
             </label>
           </div>
 

@@ -1,4 +1,3 @@
-import FairyLights from "@/components/fairy-lights";
 import LifeLine from "@/components/life/life-line";
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
@@ -15,13 +14,12 @@ function Markdown({ html, className }: { html: string; className?: string }) {
 }
 
 export default async function Home() {
-  const [intro, about] = await Promise.all([getSiteText("intro"), getSiteText("about")]);
+  const [intro, about, around] = await Promise.all([getSiteText("intro"), getSiteText("about"), getSiteText("around")]);
 
   return (
     <main className="page">
       {site.features.snow && <WinterSnow />}
       <SiteHeader />
-      {site.features.lights && <FairyLights />}
 
       <section className="intro-copy">
 <div className="intro-top">
@@ -40,6 +38,7 @@ export default async function Home() {
         <div className="intro-sections">
           <Markdown html={about} />
           <LifeLine text={site.life} playable={site.features.instruments} />
+          <Markdown html={around} />
         </div>
 
       </section>

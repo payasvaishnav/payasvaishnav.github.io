@@ -1,0 +1,1 @@
+**on this site.** The [Library](/library/) has the longer reads, [Thoughts](/thoughts/) the shorter ones. The [Systems Lab](/systems-lab/) is where I build distributed systems and write down what broke, and my projects live in the [Collection](/collection/). The bot in the corner opens a terminal; type `outage` to go on call. Two words in the paragraph above also play music.

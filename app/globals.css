@@ -69,127 +69,6 @@ html[data-theme="dark"] .winter-snow svg {
   }
 }
 
-/* Festive lights (Dec 15 - Jan 6, home page only), hung from the header line */
-.fairy-lights {
-  --glow: #e59a2f;
-  display: none;
-}
-
-html[data-theme="dark"] .fairy-lights {
-  --glow: #ffd596;
-}
-
-html[data-festive] .fairy-lights {
-  position: relative;
-  display: flex;
-  height: 16px;
-}
-
-.fairy-swag {
-  position: relative;
-  flex: 1;
-}
-
-.fairy-swag svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 10px;
-  overflow: visible;
-}
-
-.fairy-swag path {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.fairy-swag span {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  margin: -1px 0 0 -2px;
-  border-radius: 50%;
-  background: var(--glow);
-  box-shadow: 0 0 7px 1px color-mix(in srgb, var(--glow) 55%, transparent);
-  transition: background 0.4s, box-shadow 0.4s;
-  animation: fairy-glow var(--d) ease-in-out var(--delay) infinite;
-}
-
-html[data-festive="off"] .fairy-swag span {
-  background: var(--line);
-  box-shadow: none;
-  animation: none;
-}
-
-@keyframes fairy-glow {
-  50% {
-    opacity: 0.5;
-  }
-}
-
-/* The pull cord: a thin line and a small knob, with a roomier area to press */
-.fairy-cord {
-  position: absolute;
-  top: 0;
-  right: -14px;
-  width: 28px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  transition: transform 0.15s;
-}
-
-.fairy-cord::before,
-.fairy-cord::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--muted);
-}
-
-.fairy-cord::before {
-  top: 0;
-  width: 1px;
-  height: 22px;
-}
-
-.fairy-cord::after {
-  top: 22px;
-  width: 5px;
-  height: 7px;
-  border-radius: 3px;
-}
-
-.fairy-cord:hover::after {
-  background: var(--foreground);
-}
-
-.fairy-cord:active {
-  transform: translateY(4px);
-}
-
-@media (max-width: 720px) {
-  .fairy-swag:nth-child(n + 3) {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fairy-swag span {
-    animation: none;
-  }
-}
-
-* {
-  box-sizing: border-box;
-}
-
 html,
 body {
   margin: 0;
@@ -2688,7 +2567,6 @@ html[data-read-font="readable"] .post-content code {
 @media print {
   .topbar,
   .winter-snow,
-  .fairy-lights,
   .contact-ticker,
   .site-footer,
   .nav-progress,

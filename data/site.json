@@ -12,7 +12,6 @@
     "instruments": true,
     "photoMessage": true,
     "snow": true,
-    "lights": true,
     "easterEggs": true,
     "comments": true
   }
