@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Payas Vaishnav",
-    template: "%s | Payas Vaishnav",
+    template: "%s - Payas Vaishnav",
   },
   description: "A personal space for systems, projects, and ideas..",
   ...socialMetadata("/share.jpg"),
