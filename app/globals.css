@@ -193,6 +193,7 @@ hr {
 }
 
 .post-title {
+  color: color-mix(in srgb, var(--foreground) 86%, var(--background));
   text-decoration: none;
 }
 
@@ -2648,7 +2649,7 @@ html[data-read-font="readable"] .post-content code {
 
 .card-text {
   max-width: 660px;
-  color: color-mix(in srgb, var(--foreground) 76%, var(--background));
+  color: color-mix(in srgb, var(--foreground) 70%, var(--background));
   font-size: 0.9rem;
   line-height: 1.6;
   text-wrap: pretty;
@@ -2664,10 +2665,10 @@ html[data-read-font="readable"] .post-content code {
 
 /* The opening line leads. */
 .card-text > p:first-child {
-  color: var(--foreground);
+  color: color-mix(in srgb, var(--foreground) 86%, var(--background));
   font-size: 1.08rem;
   font-style: italic;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.01em;
   text-wrap: balance;

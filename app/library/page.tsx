@@ -7,7 +7,7 @@ import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Library",
-  description: "Articles, thoughts, and technical notes by Payas Vaishnav.",
+  description: "Articles on engineering, ideas, and experiences by Payas Vaishnav.",
 };
 
 function formatDate(date: string) {
@@ -34,7 +34,7 @@ export default function BlogsPage() {
       <h2 className="collection-title">
         Library <span className="collection-count">({posts.length})</span>
       </h2>
-      <p className="muted">A library of thoughts and interesting reads.</p>
+      <p className="muted">Longer reads on engineering, ideas, and my experiences.</p>
       <hr className="collection-sep" aria-hidden="true" />
 
       {posts.length === 0 ? (
