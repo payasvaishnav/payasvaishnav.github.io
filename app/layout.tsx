@@ -34,7 +34,10 @@ export const metadata: Metadata = {
     types: { "application/rss+xml": "/feed.xml" },
   },
   verification: {
-    google: "LOxBeV3HrCctugpOGifIpfOTWQHUJf5GF7nxBS45IwA",
+    google: [
+      "LOxBeV3HrCctugpOGifIpfOTWQHUJf5GF7nxBS45IwA", // payasvaishnav.github.io
+      "7ihYfnfgUbj69BroDOmOLNQJm29EqZwv2HxDhNE8PMg", // payasvaishnav.xyz
+    ],
   },
 };
 
