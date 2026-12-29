@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FunCard from "@/components/fun-card";
 import LifeLine from "@/components/life/life-line";
 import ProfileImage from "@/components/profile-image";
 import SiteHeader from "@/components/site-header";
@@ -24,6 +25,7 @@ export default async function Home() {
   return (
     <main className="page">
       {site.features.snow && <WinterSnow />}
+      {site.features.funCard && <FunCard />}
       <SiteHeader />
 
       <section className="intro-copy">

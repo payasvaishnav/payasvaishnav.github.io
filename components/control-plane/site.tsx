@@ -23,6 +23,7 @@ const SWITCHES: [string, string][] = [
   ["photoMessage", "“Don't touch me bro” on the photo"],
   ["snow", "Winter snow"],
   ["easterEggs", "Easter eggs"],
+  ["funCard", "Games video card on the home page"],
 ];
 
 type Loaded = { settings: Settings; intro: string; about: string; around: string; shas: Record<string, string> };

@@ -3252,3 +3252,130 @@ body:has(.play-world) .footer-play {
     display: none;
   }
 }
+
+/* ---------- The games card in the corner of the home page ---------- */
+.fun-card {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(290px, calc(100vw - 100px)); /* clear of the bot on the right */
+  padding: 10px;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  animation: fun-card-in 0.35s ease-out;
+}
+
+.fun-card p {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.fun-card a {
+  justify-self: start;
+  padding: 3px 0;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.fun-card-play {
+  position: relative;
+  flex: none;
+  width: 56px;
+  padding: 0;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.fun-card-play img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.fun-card-play svg {
+  position: absolute;
+  inset: 0;
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 50%;
+  transition: transform 120ms ease;
+}
+
+.fun-card-play:hover svg {
+  transform: scale(1.1);
+}
+
+.fun-card :is(a, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.fun-card .share-close {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  margin: -2px -2px 0 -6px;
+}
+
+/* A bigger area to tap than the cross itself. */
+.fun-card .share-close::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+/* Playing: the video on top, the words and the cross under it. */
+.fun-card.is-playing {
+  flex-wrap: wrap;
+  width: min(290px, calc(100vw - 100px), calc((100svh - 130px) * 0.8));
+}
+
+.fun-card video {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: #15131c;
+  border-radius: 8px;
+}
+
+@keyframes fun-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@media (max-width: 720px) {
+  .fun-card {
+    bottom: 14px;
+    left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fun-card {
+    animation: none;
+  }
+}
+
+@media print {
+  .fun-card {
+    display: none;
+  }
+}
