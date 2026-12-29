@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-const CELL = 16;
+const SMALL_CELL = 16;
+const CARTOON_CELL = 26;
 const BEST_KEY = "snake-best";
 
 type Point = { x: number; y: number };
@@ -20,7 +21,45 @@ function readBest() {
   }
 }
 
-export default function Snake({ onDone }: { onDone: (score: number) => void }) {
+function drawCartoon(paint: CanvasRenderingContext2D, snake: Point[], food: Point, dir: Point) {
+  const ink = "#1d1a26";
+  const middle = (at: number) => at * CARTOON_CELL + CARTOON_CELL / 2;
+  const dot = (x: number, y: number, radius: number, colour: string) => {
+    paint.fillStyle = colour;
+    paint.beginPath();
+    paint.arc(x, y, radius, 0, Math.PI * 2);
+    paint.fill();
+  };
+  dot(middle(food.x), middle(food.y) + 2, 11, ink);
+  dot(middle(food.x), middle(food.y) + 2, 8, "#ff5a5f");
+  paint.fillStyle = ink;
+  paint.fillRect(middle(food.x) - 1.5, middle(food.y) - 13, 3, 8);
+
+  paint.lineCap = "round";
+  paint.lineJoin = "round";
+  for (const [colour, width] of [[ink, 25], ["#3ec46d", 18]] as const) {
+    paint.strokeStyle = colour;
+    paint.lineWidth = width;
+    paint.beginPath();
+    snake.forEach((part) => paint.lineTo(middle(part.x), middle(part.y)));
+    paint.stroke();
+  }
+  const head = snake[0];
+  for (const side of [-7, 7]) {
+    const x = middle(head.x) + dir.x * 3 + dir.y * side;
+    const y = middle(head.y) + dir.y * 3 + dir.x * side;
+    dot(x, y, 7, ink);
+    dot(x, y, 5, "#fff");
+    dot(x + dir.x * 1.5, y + dir.y * 1.5, 2.4, ink);
+  }
+}
+
+/** `cartoon` is the Play page version: brighter, and it leaves the page's other inputs alone. */
+export default function Snake({ onDone, onEat, cartoon = false }: {
+  onDone: (score: number) => void;
+  onEat?: () => void;
+  cartoon?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(readBest);
@@ -33,6 +72,7 @@ export default function Snake({ onDone }: { onDone: (score: number) => void }) {
     const paint = canvas?.getContext("2d");
     if (!canvas || !paint) return;
     canvas.focus();
+    const CELL = cartoon ? CARTOON_CELL : SMALL_CELL;
 
     const cols = Math.max(Math.floor(canvas.clientWidth / CELL), 8);
     const rows = Math.max(Math.floor(canvas.clientHeight / CELL), 8);
@@ -60,6 +100,10 @@ export default function Snake({ onDone }: { onDone: (score: number) => void }) {
     function draw() {
       const style = getComputedStyle(canvas!);
       paint!.clearRect(0, 0, canvas!.width, canvas!.height);
+      if (cartoon) {
+        drawCartoon(paint!, snake, food, dir);
+        return;
+      }
       paint!.fillStyle = style.color;
       snake.forEach((part) => paint!.fillRect(part.x * CELL + 1, part.y * CELL + 1, CELL - 2, CELL - 2));
       paint!.fillStyle = style.getPropertyValue("--accent");
@@ -81,6 +125,7 @@ export default function Snake({ onDone }: { onDone: (score: number) => void }) {
       snake.unshift(head);
       if (eats) {
         scoreRef.current += 1;
+        onEat?.();
         setScore(scoreRef.current);
         if (scoreRef.current > readBest()) {
           setBest(scoreRef.current);
@@ -112,6 +157,7 @@ export default function Snake({ onDone }: { onDone: (score: number) => void }) {
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey || event.key === "Tab") return;
+      if (cartoon && (event.target as HTMLElement).closest?.("input, textarea, a, button")) return;
       // The game owns the keyboard, so nothing reaches the input or closes the window.
       event.preventDefault();
       event.stopPropagation();
@@ -146,7 +192,7 @@ export default function Snake({ onDone }: { onDone: (score: number) => void }) {
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointerup", up);
     };
-  }, [round, onDone]);
+  }, [round, onDone, onEat, cartoon]);
 
   return (
     <div className="term-game">

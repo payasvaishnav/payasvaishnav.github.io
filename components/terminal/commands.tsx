@@ -45,6 +45,8 @@ export const PAGES: Record<string, string> = {
   "systems-lab": "/systems-lab/",
   lab: "/systems-lab/",
   collection: "/collection/",
+  fun: "/fun/",
+  play: "/fun/",
   support: "/support/",
   policies: "/policies/",
 };

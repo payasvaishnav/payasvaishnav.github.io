@@ -4,12 +4,13 @@ import matter from "gray-matter";
 import { getAllPosts } from "@/lib/blog";
 import { getEssays } from "@/lib/thoughts";
 import { getAllSystems } from "@/lib/systems";
+import { GAMES } from "@/lib/games";
 
 export type SearchEntry = {
   title: string;
   description: string;
   url: string;
-  section: "Library" | "Systems Lab" | "Thoughts";
+  section: "Library" | "Systems Lab" | "Thoughts" | "Play";
   headings: string[];
 };
 
@@ -61,5 +62,13 @@ export function getSearchEntries(): SearchEntry[] {
     headings: readHeadings("thoughts", `${essay.slug}.md`),
   }));
 
-  return [...posts, ...systems, ...essays];
+  const games: SearchEntry[] = GAMES.map((game) => ({
+    title: game.title,
+    description: game.blurb,
+    url: `/fun/${game.slug}/`,
+    section: "Play",
+    headings: [],
+  }));
+
+  return [...posts, ...systems, ...essays, ...games];
 }

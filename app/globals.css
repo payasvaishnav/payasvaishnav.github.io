@@ -3198,3 +3198,57 @@ html[data-focus-idle] .listen-bar:not(:has(:focus-visible)) {
     inset: -5px -4px;
   }
 }
+
+/* The way into the games: a small cartoon among the plain footer links. */
+.footer-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 42px;
+  padding: 6px 18px 6px 58px;
+  color: #1d1a26;
+  background: #ffc93c;
+  border: 3px solid #1d1a26;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 #1d1a26;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+html[data-theme="dark"] .footer-play {
+  border-color: #f1e8d6;
+  box-shadow: 3px 3px 0 #f1e8d6;
+}
+
+/* The monkey peeks over the top edge. */
+.footer-play span {
+  position: absolute;
+  left: 8px;
+  bottom: 1px;
+  line-height: 0;
+  transition: transform 0.2s;
+}
+
+.footer-play:hover,
+.footer-play:focus-visible {
+  transform: translate(-1px, -2px) rotate(-1.5deg);
+}
+
+.footer-play:hover span,
+.footer-play:focus-visible span {
+  transform: translateY(-5px) rotate(8deg);
+}
+
+/* Already there. */
+body:has(.play-world) .footer-play {
+  display: none;
+}
+
+@media print {
+  .footer-play {
+    display: none;
+  }
+}

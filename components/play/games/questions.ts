@@ -1,0 +1,213 @@
+/** The right answer comes first here. The game shuffles them. */
+export type Question = [question: string, right: string, ...wrong: [string, string, string]];
+type Tiers = [easy: Question[], medium: Question[], hard: Question[]];
+
+export type Topic = { id: string; name: string; icon: string; tiers: Tiers };
+
+// Only facts that will not change next year. A game uses up to seven from each list.
+const TECH: Tiers = [
+  [
+    ["What does Ctrl + C usually do?", "Copy", "Cut", "Close", "Cancel the internet"],
+    ["What is a mistake in code called?", "A bug", "A moth", "A leak", "A glitchmas"],
+    ["What do you see when a web page can't be found?", "404", "200", "911", "101"],
+    ["Which programming language shares its name with a snake?", "Python", "Cobra++", "Java", "Ruby"],
+    ["How many bits are in a byte?", "8", "4", "16", "10"],
+    ["Which animal is the Linux mascot?", "Penguin", "Fox", "Whale", "Camel"],
+    ["What does CPU stand for?", "Central Processing Unit", "Computer Power Unit", "Core Program Utility", "Central Print Unit"],
+    ["What happens to things in RAM when the power goes off?", "They are lost", "They are saved", "They are printed", "They move to the cloud"],
+  ],
+  [
+    ["What is 1010 in binary?", "10", "5", "12", "20"],
+    ["Which port does HTTPS use by default?", "443", "80", "22", "8080"],
+    ["Which data structure is last in, first out?", "Stack", "Queue", "Heap", "Linked list"],
+    ["How fast is binary search on a sorted list?", "O(log n)", "O(n)", "O(1)", "O(n log n)"],
+    ["Which Git command records a snapshot of your work?", "commit", "clone", "fetch", "stash pop"],
+    ["Who created the Linux kernel?", "Linus Torvalds", "Dennis Ritchie", "Richard Stallman", "Ken Thompson"],
+    ["What does SQL stand for?", "Structured Query Language", "Simple Question Language", "Sorted Queue List", "System Query Logic"],
+    ["What does DNS do?", "Turns names into IP addresses", "Encrypts passwords", "Speeds up your Wi-Fi", "Blocks viruses"],
+    ["Who created Python?", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup", "Brendan Eich"],
+    ["What is 2 to the power of 10?", "1024", "512", "1000", "2048"],
+    ["What does API stand for?", "Application Programming Interface", "Automated Program Input", "Applied Protocol Index", "Advanced Page Integration"],
+    ["Which symbol starts a comment in Python?", "#", "//", "--", "%"],
+  ],
+  [
+    ["In the CAP theorem, what does the P stand for?", "Partition tolerance", "Performance", "Persistence", "Parallelism"],
+    ["Which HTTP status code means \"I'm a teapot\"?", "418", "420", "451", "503"],
+    ["What is the worst case for a basic quicksort?", "O(n²)", "O(n log n)", "O(n)", "O(log n)"],
+    ["Which port does PostgreSQL use by default?", "5432", "3306", "6379", "27017"],
+    ["What does the I in ACID stand for?", "Isolation", "Integrity", "Idempotence", "Indexing"],
+    ["What problem does the Raft algorithm solve?", "Consensus", "Compression", "Encryption", "Garbage collection"],
+    ["Which company first built Kubernetes?", "Google", "Amazon", "Red Hat", "Docker"],
+    ["In JavaScript, what is 0.1 + 0.2 === 0.3?", "false", "true", "NaN", "A syntax error"],
+    ["Where does Kafka guarantee the order of messages?", "Within a partition", "Across a topic", "Across a cluster", "Nowhere"],
+    ["An operation has the same effect once or many times. What is it?", "Idempotent", "Atomic", "Immutable", "Asynchronous"],
+    ["Which protocol does ping use?", "ICMP", "TCP", "UDP", "HTTP"],
+    ["How many bits long is an IPv6 address?", "128", "32", "64", "256"],
+  ],
+];
+
+const SCIENCE: Tiers = [
+  [
+    ["How many legs does a spider have?", "8", "6", "10", "12"],
+    ["Which planet is known as the Red Planet?", "Mars", "Venus", "Jupiter", "Saturn"],
+    ["Mix blue and yellow paint. What do you get?", "Green", "Purple", "Orange", "Brown"],
+    ["Which is the largest animal on Earth?", "Blue whale", "African elephant", "Giraffe", "Great white shark"],
+    ["How many sides does a hexagon have?", "6", "5", "7", "8"],
+    ["Which star is closest to Earth?", "The Sun", "Sirius", "Polaris", "Proxima Centauri"],
+    ["Which bird can turn its head almost all the way round?", "Owl", "Parrot", "Penguin", "Crow"],
+    ["What does a caterpillar turn into?", "Butterfly", "Beetle", "Spider", "Dragonfly"],
+  ],
+  [
+    ["What is the chemical symbol for gold?", "Au", "Ag", "Go", "Gd"],
+    ["How many bones does an adult human usually have?", "206", "186", "226", "306"],
+    ["Which is the largest planet in our solar system?", "Jupiter", "Saturn", "Neptune", "Earth"],
+    ["What is the largest organ of the human body?", "Skin", "Liver", "Lungs", "Brain"],
+    ["Who discovered penicillin?", "Alexander Fleming", "Louis Pasteur", "Marie Curie", "Edward Jenner"],
+    ["Which vitamin does your skin make in sunlight?", "Vitamin D", "Vitamin A", "Vitamin C", "Vitamin K"],
+    ["Which metal is liquid at room temperature?", "Mercury", "Lead", "Tin", "Silver"],
+    ["Which gas makes up most of the air we breathe?", "Nitrogen", "Oxygen", "Carbon dioxide", "Hydrogen"],
+    ["Roughly how long does sunlight take to reach Earth?", "8 minutes", "8 seconds", "8 hours", "No time at all"],
+    ["Which part of a cell is known for making energy?", "Mitochondria", "Nucleus", "Ribosome", "Membrane"],
+    ["Which particle has no electric charge?", "Neutron", "Proton", "Electron", "Positron"],
+  ],
+  [
+    ["Which element has the atomic number 26?", "Iron", "Copper", "Nickel", "Zinc"],
+    ["How many hearts does an octopus have?", "3", "1", "2", "8"],
+    ["On which planet is a day longer than a year?", "Venus", "Mercury", "Mars", "Uranus"],
+    ["Where in your body is the smallest bone?", "Ear", "Nose", "Little finger", "Little toe"],
+    ["What does the Beaufort scale measure?", "Wind", "Earthquakes", "Chilli heat", "Mineral hardness"],
+    ["A googol is 1 followed by how many zeros?", "100", "50", "1,000", "10"],
+    ["Roughly how cold is absolute zero?", "−273 °C", "−100 °C", "−373 °C", "0 °C"],
+    ["Which planet is tipped over on its side?", "Uranus", "Neptune", "Mars", "Mercury"],
+    ["Which element has the symbol W?", "Tungsten", "Tin", "Titanium", "Wolverium"],
+    ["Which planet does the moon Titan circle?", "Saturn", "Jupiter", "Uranus", "Neptune"],
+    ["Which is the most common element in the universe?", "Hydrogen", "Helium", "Oxygen", "Carbon"],
+  ],
+];
+
+const FOOD: Tiers = [
+  [
+    ["What is guacamole mostly made of?", "Avocado", "Spinach", "Green peas", "Cucumber"],
+    ["Which fruit is dried to make raisins?", "Grapes", "Plums", "Dates", "Figs"],
+    ["What is tofu made from?", "Soybeans", "Milk", "Rice", "Potatoes"],
+    ["Which country gave the world pizza?", "Italy", "France", "Greece", "Mexico"],
+    ["What is hummus mostly made from?", "Chickpeas", "Lentils", "Peanuts", "Potatoes"],
+    ["What is the green paste served with sushi?", "Wasabi", "Pesto", "Mint sauce", "Guacamole"],
+    ["Which fruit wears its seeds on the outside?", "Strawberry", "Blueberry", "Kiwi", "Cherry"],
+    ["What makes bread dough rise?", "Yeast", "Salt", "Butter", "Olive oil"],
+  ],
+  [
+    ["Which nut is marzipan made from?", "Almond", "Walnut", "Cashew", "Peanut"],
+    ["Which of these spices costs the most by weight?", "Saffron", "Black pepper", "Cinnamon", "Paprika"],
+    ["What kind of food is gouda?", "Cheese", "Sausage", "Bread", "Pasta"],
+    ["Which country is kimchi from?", "Korea", "Japan", "Vietnam", "Thailand"],
+    ["Which country is paella from?", "Spain", "Portugal", "Mexico", "Italy"],
+    ["Which scale measures how hot a chilli is?", "Scoville", "Richter", "Beaufort", "Kelvin"],
+    ["What is calamari?", "Squid", "Octopus", "Shrimp", "Eel"],
+    ["Which country does feta cheese come from?", "Greece", "Turkey", "Italy", "Denmark"],
+    ["What is the main ingredient of falafel?", "Chickpeas", "Aubergine", "Potato", "Couscous"],
+    ["What is ghee?", "Clarified butter", "Thick yoghurt", "Coconut milk", "Palm sugar"],
+  ],
+  [
+    ["Which pasta's name means \"little worms\"?", "Vermicelli", "Linguine", "Farfalle", "Penne"],
+    ["To a botanist, which of these is a berry?", "Banana", "Strawberry", "Raspberry", "Blackberry"],
+    ["Too little of which vitamin causes scurvy?", "Vitamin C", "Vitamin A", "Vitamin D", "Vitamin B12"],
+    ["What are soba noodles made from?", "Buckwheat", "Rice", "Mung beans", "Potato"],
+    ["What does \"tiramisu\" mean?", "Pick me up", "Sweet dream", "Coffee cake", "Little cloud"],
+    ["Which nut goes into a classic pesto from Genoa?", "Pine nut", "Almond", "Hazelnut", "Pistachio"],
+    ["Which island is halloumi from?", "Cyprus", "Sicily", "Crete", "Malta"],
+    ["Which fish is in Worcestershire sauce?", "Anchovy", "Tuna", "Salmon", "Cod"],
+    ["Vanilla comes from which kind of plant?", "Orchid", "Palm", "Cactus", "Lily"],
+    ["Which country grows the most coffee?", "Brazil", "Colombia", "Ethiopia", "Vietnam"],
+    ["What is baba ganoush made from?", "Aubergine", "Chickpeas", "Courgette", "Beetroot"],
+  ],
+];
+
+const WORLD: Tiers = [
+  [
+    ["Which is the largest ocean?", "Pacific", "Atlantic", "Indian", "Arctic"],
+    ["In which country are the pyramids of Giza?", "Egypt", "Mexico", "Greece", "Iraq"],
+    ["Which animal is called the ship of the desert?", "Camel", "Horse", "Donkey", "Ostrich"],
+    ["How many days are there in a leap year?", "366", "365", "364", "360"],
+    ["How many minutes are there in two hours?", "120", "100", "160", "200"],
+    ["Which country has a maple leaf on its flag?", "Canada", "Finland", "Lebanon", "Ireland"],
+    ["Which mountain is the highest above sea level?", "Everest", "K2", "Kilimanjaro", "Mont Blanc"],
+    ["In which city is the Eiffel Tower?", "Paris", "London", "Rome", "Berlin"],
+  ],
+  [
+    ["Which is the smallest country in the world by area?", "Vatican City", "Monaco", "San Marino", "Nauru"],
+    ["What is the capital of Australia?", "Canberra", "Sydney", "Melbourne", "Perth"],
+    ["Which country gave the Statue of Liberty to the USA?", "France", "Britain", "Spain", "Italy"],
+    ["What is the main language of Brazil?", "Portuguese", "Spanish", "French", "Brazilian"],
+    ["In which country is Machu Picchu?", "Peru", "Mexico", "Chile", "Bolivia"],
+    ["Mount Everest sits on the border of Nepal and which country?", "China", "India", "Bhutan", "Pakistan"],
+    ["What is the currency of Japan?", "Yen", "Won", "Yuan", "Baht"],
+    ["Which country looks like a boot on the map?", "Italy", "Greece", "Norway", "Vietnam"],
+    ["What is the capital of Canada?", "Ottawa", "Toronto", "Vancouver", "Montreal"],
+    ["Which country is Marrakesh in?", "Morocco", "Tunisia", "Egypt", "Turkey"],
+    ["Which ocean is Madagascar in?", "Indian", "Atlantic", "Pacific", "Southern"],
+  ],
+  [
+    ["Which is the largest desert in the world, counting cold ones?", "Antarctic", "Sahara", "Arabian", "Gobi"],
+    ["What is the capital of Kazakhstan?", "Astana", "Almaty", "Tashkent", "Bishkek"],
+    ["Which is the deepest lake in the world?", "Baikal", "Tanganyika", "Superior", "Victoria"],
+    ["Which river flows through Baghdad?", "Tigris", "Euphrates", "Jordan", "Nile"],
+    ["In which country is the ancient city of Petra?", "Jordan", "Egypt", "Turkey", "Greece"],
+    ["How many official time zones does China have?", "1", "3", "5", "9"],
+    ["Which country used to be called Abyssinia?", "Ethiopia", "Sudan", "Iran", "Ghana"],
+    ["What is the capital of Bhutan?", "Thimphu", "Kathmandu", "Paro", "Lhasa"],
+    ["Which strait separates Spain from Morocco?", "Gibraltar", "Bosphorus", "Hormuz", "Dover"],
+    ["In which year did the Berlin Wall fall?", "1989", "1979", "1991", "1985"],
+    ["What is the capital of Mongolia?", "Ulaanbaatar", "Astana", "Lhasa", "Bishkek"],
+  ],
+];
+
+const FUN: Tiers = [
+  [
+    ["How many players does a football (soccer) team have on the pitch?", "11", "9", "10", "12"],
+    ["Which sport uses a shuttlecock?", "Badminton", "Squash", "Table tennis", "Hockey"],
+    ["Which school does Harry Potter go to?", "Hogwarts", "Beauxbatons", "Durmstrang", "Narnia High"],
+    ["Which of these is not a chess piece?", "Duke", "Bishop", "Rook", "Knight"],
+    ["What kind of fish is Nemo?", "Clownfish", "Goldfish", "Pufferfish", "Tuna"],
+    ["What is the name of the cowboy in Toy Story?", "Woody", "Buzz", "Rex", "Andy"],
+    ["How many rings are in the Olympic logo?", "5", "4", "6", "7"],
+    ["Who lives in a pineapple under the sea?", "SpongeBob", "Patrick", "Nemo", "Ariel"],
+  ],
+  [
+    ["Which country won the first football World Cup, in 1930?", "Uruguay", "Brazil", "Italy", "England"],
+    ["How many small squares are there on a chessboard?", "64", "56", "72", "81"],
+    ["How many keys does a standard piano have?", "88", "76", "92", "100"],
+    ["Which band sang \"Bohemian Rhapsody\"?", "Queen", "The Beatles", "ABBA", "Led Zeppelin"],
+    ["How many strings does a standard ukulele have?", "4", "5", "6", "8"],
+    ["Which film gave us the line \"I'll be back\"?", "The Terminator", "Die Hard", "Rocky", "Predator"],
+    ["In which sport do countries play for the Davis Cup?", "Tennis", "Golf", "Rugby", "Badminton"],
+    ["Who painted the Mona Lisa?", "Leonardo da Vinci", "Michelangelo", "Vincent van Gogh", "Pablo Picasso"],
+    ["What is Superman's home planet?", "Krypton", "Vulcan", "Tatooine", "Asgard"],
+    ["Who directed Jurassic Park?", "Steven Spielberg", "James Cameron", "George Lucas", "Ridley Scott"],
+    ["In tennis, what is a score of zero called?", "Love", "Duck", "Nil", "Egg"],
+  ],
+  [
+    ["Who composed \"The Four Seasons\"?", "Vivaldi", "Mozart", "Beethoven", "Bach"],
+    ["Which city hosted the first modern Olympics, in 1896?", "Athens", "Paris", "London", "Rome"],
+    ["Which film won the very first Oscar for best picture?", "Wings", "Metropolis", "Casablanca", "Gone with the Wind"],
+    ["The Rubik's Cube was invented in which country?", "Hungary", "Japan", "Germany", "USA"],
+    ["What is a perfect score in ten-pin bowling?", "300", "200", "100", "500"],
+    ["\"Rosebud\" is a famous word from which film?", "Citizen Kane", "Casablanca", "Psycho", "Vertigo"],
+    ["How many players does a volleyball team have on court?", "6", "5", "7", "8"],
+    ["What is a group of crows called?", "A murder", "A parliament", "A pride", "A gossip"],
+    ["Who directed Psycho?", "Alfred Hitchcock", "Stanley Kubrick", "Orson Welles", "Billy Wilder"],
+    ["Which composer kept writing music after going deaf?", "Beethoven", "Mozart", "Chopin", "Bach"],
+    ["Which country is ABBA from?", "Sweden", "Norway", "Denmark", "Finland"],
+  ],
+];
+
+const EVERY = [TECH, SCIENCE, FOOD, WORLD, FUN];
+
+export const TOPICS: Topic[] = [
+  { id: "tech", name: "Tech", icon: "💻", tiers: TECH },
+  { id: "science", name: "Science", icon: "🔬", tiers: SCIENCE },
+  { id: "food", name: "Food", icon: "🍕", tiers: FOOD },
+  { id: "world", name: "World", icon: "🌍", tiers: WORLD },
+  { id: "fun", name: "Films, sport and music", icon: "🎬", tiers: FUN },
+  { id: "mix", name: "Mix it all", icon: "🎲", tiers: [0, 1, 2].map((tier) => EVERY.flatMap((topic) => topic[tier])) as Tiers },
+];

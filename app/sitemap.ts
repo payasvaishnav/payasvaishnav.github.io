@@ -2,13 +2,14 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { getEssays } from "@/lib/thoughts";
 import { getAllSystems } from "@/lib/systems";
+import { GAMES } from "@/lib/games";
 
 export const dynamic = "force-static";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://payasvaishnav.xyz";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/library", "/thoughts", "/collection", "/systems-lab", "/support", "/policies"].map(
+  const staticPages = ["", "/library", "/thoughts", "/collection", "/systems-lab", "/fun", "/support", "/policies"].map(
     (p) => ({ url: `${SITE_URL}${p}/`.replace(/^(.*)\/\/$/, "$1/") }),
   );
   const posts = getAllPosts().map((post) => ({
@@ -20,5 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/thoughts/${essay.slug}/`,
     lastModified: essay.date ? new Date(essay.date) : undefined,
   }));
-  return [...staticPages, ...posts, ...systems, ...essays];
+  const games = GAMES.map(({ slug }) => ({ url: `${SITE_URL}/fun/${slug}/` }));
+  return [...staticPages, ...posts, ...systems, ...essays, ...games];
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import GmailIcon from "@/components/gmail-icon";
+import { artSvg } from "@/lib/play-art";
 
 const socials: { label: string; href: string; icon: IconType; brand: string }[] = [
   { label: "Twitter", href: "https://x.com/payasvaishnav", icon: FaXTwitter, brand: "x" },
@@ -20,6 +21,11 @@ export default function SiteFooter() {
           <Link href="/policies">Policies &amp; Privacy</Link>{" "}
           <span aria-hidden="true">·</span> <Link href="/support">Support me</Link>
         </p>
+
+        <Link href="/fun" prefetch={false} className="footer-play">
+          <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: artSvg("monkey-test", 44) }} />
+          Bored? Let&apos;s play!
+        </Link>
 
         <ul className="site-footer-socials">
           {socials.map((social) => (

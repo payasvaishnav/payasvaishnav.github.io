@@ -2,7 +2,7 @@
 
 let context: AudioContext | null = null;
 
-function audio() {
+export function audio() {
   context ??= new AudioContext();
   // Browsers start audio suspended until the visitor interacts.
   if (context.state === "suspended") void context.resume();
