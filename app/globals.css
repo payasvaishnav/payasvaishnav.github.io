@@ -3199,47 +3199,29 @@ html[data-focus-idle] .listen-bar:not(:has(:focus-visible)) {
   }
 }
 
-/* The way into the games: a small cartoon among the plain footer links. */
+/* The way into the games, as quiet as the links around it. */
 .footer-play {
-  position: relative;
   display: inline-flex;
   align-items: center;
   flex: none;
-  min-height: 42px;
-  padding: 6px 18px 6px 58px;
-  color: #1d1a26;
-  background: #ffc93c;
-  border: 3px solid #1d1a26;
-  border-radius: 14px;
-  box-shadow: 3px 3px 0 #1d1a26;
-  font-size: 0.95rem;
-  font-weight: 800;
-  line-height: 1.2;
-  transition: transform 0.15s, box-shadow 0.15s;
+  gap: 8px;
+  padding: 6px 14px 6px 10px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  transition: color 120ms ease, border-color 120ms ease;
 }
 
-html[data-theme="dark"] .footer-play {
-  border-color: #f1e8d6;
-  box-shadow: 3px 3px 0 #f1e8d6;
-}
-
-/* The monkey peeks over the top edge. */
 .footer-play span {
-  position: absolute;
-  left: 8px;
-  bottom: 1px;
   line-height: 0;
-  transition: transform 0.2s;
 }
 
 .footer-play:hover,
 .footer-play:focus-visible {
-  transform: translate(-1px, -2px) rotate(-1.5deg);
-}
-
-.footer-play:hover span,
-.footer-play:focus-visible span {
-  transform: translateY(-5px) rotate(8deg);
+  color: var(--foreground);
+  border-color: var(--muted);
 }
 
 /* Already there. */

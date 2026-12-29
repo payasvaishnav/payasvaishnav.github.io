@@ -23,7 +23,7 @@ export default function SiteFooter() {
         </p>
 
         <Link href="/fun" prefetch={false} className="footer-play">
-          <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: artSvg("monkey-test", 44) }} />
+          <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: artSvg("monkey-test", 20) }} />
           Bored? Let&apos;s play!
         </Link>
 
