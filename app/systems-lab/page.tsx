@@ -3,11 +3,13 @@ import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import PostShare from "@/components/post-share";
 import { getAllSystems } from "@/lib/systems";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Systems Lab",
   description:
     "Hands-on distributed-systems projects with implementation and design writeups.",
+  alternates: pageLinks("/systems-lab/"),
 };
 
 export default function SystemsLabPage() {

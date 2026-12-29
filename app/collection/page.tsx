@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import { getAllProjects } from "@/lib/projects";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Collection",
   description: "A collection of projects and systems built by Payas Vaishnav.",
+  alternates: pageLinks("/collection/"),
 };
 
 export default function CollectionPage() {

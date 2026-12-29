@@ -5,10 +5,12 @@ import { formatThoughtDate, getThoughtEntries } from "@/lib/thoughts";
 import { ReadDot } from "@/components/read-tracker";
 import NewBadge from "@/components/new-badge";
 import SiteHeader from "@/components/site-header";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Thoughts",
   description: "Short thoughts and longer essays by Payas Vaishnav.",
+  alternates: pageLinks("/thoughts/"),
 };
 
 export default async function ThoughtsPage() {

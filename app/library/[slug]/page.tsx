@@ -14,6 +14,7 @@ import MobileToc from "@/components/mobile-toc";
 import { MarkRead } from "@/components/read-tracker";
 import ReadingControls from "@/components/reading/reading-controls";
 import CodeCopyButtons from "@/components/code-copy-buttons";
+import { pageLinks } from "@/lib/page-links";
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -44,6 +45,7 @@ export async function generateMetadata({
     title: matchingPost.title,
     description: matchingPost.description || matchingPost.title,
     ...socialMetadata(`/library/${slug}/og.png`),
+    alternates: pageLinks(`/library/${slug}/`),
   };
 }
 

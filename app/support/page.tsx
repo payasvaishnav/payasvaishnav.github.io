@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { FaGithub } from "react-icons/fa6";
 import SiteHeader from "@/components/site-header";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Support me",
   description: "Support Payas Vaishnav's writing and projects.",
+  alternates: pageLinks("/support/"),
 };
 
 export default function SupportPage() {

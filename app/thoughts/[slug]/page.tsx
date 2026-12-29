@@ -12,6 +12,7 @@ import MobileToc from "@/components/mobile-toc";
 import { MarkRead } from "@/components/read-tracker";
 import ReadingControls from "@/components/reading/reading-controls";
 import CodeCopyButtons from "@/components/code-copy-buttons";
+import { pageLinks } from "@/lib/page-links";
 
 type EssayPageProps = { params: Promise<{ slug: string }> };
 
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: EssayPageProps): Promise<Meta
     title: essay.title,
     description: essay.description || essay.title,
     ...socialMetadata(`/thoughts/${slug}/og.png`),
+    alternates: pageLinks(`/thoughts/${slug}/`),
   };
 }
 

@@ -48,10 +48,16 @@ async function indexNow(key) {
 }
 
 let failed = false;
-for (const [name, fn] of [
-  ["Google", () => process.env.GSC_SERVICE_ACCOUNT_JSON && googleSubmitSitemap(process.env.GSC_SERVICE_ACCOUNT_JSON)],
-  ["IndexNow", () => process.env.INDEXNOW_KEY && indexNow(process.env.INDEXNOW_KEY)],
+for (const [name, secret, fn] of [
+  ["Google", "GSC_SERVICE_ACCOUNT_JSON", googleSubmitSitemap],
+  ["IndexNow", "INDEXNOW_KEY", indexNow],
 ]) {
-  try { await fn(); } catch (e) { failed = true; console.error(`${name} failed:`, e.message); }
+  const value = process.env[secret];
+  if (!value) {
+    // "::warning::" makes GitHub Actions show this on the run's summary page.
+    console.log(`::warning title=${name} skipped::${secret} is not set, so ${name} was not told about this deploy.`);
+    continue;
+  }
+  try { await fn(value); } catch (e) { failed = true; console.error(`${name} failed:`, e.message); }
 }
 process.exit(failed ? 1 : 0);

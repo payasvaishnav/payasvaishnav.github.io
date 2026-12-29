@@ -6,6 +6,7 @@ import BestScore from "@/components/play/best-score";
 import Room from "@/components/play/room";
 import { socialMetadata } from "@/lib/og-card";
 import { GAMES } from "@/lib/games";
+import { pageLinks } from "@/lib/page-links";
 
 type GamePageProps = { params: Promise<{ slug: string }> };
 
@@ -20,7 +21,12 @@ export async function generateMetadata({ params }: GamePageProps): Promise<Metad
   const { slug } = await params;
   const game = GAMES.find((candidate) => candidate.slug === slug);
   if (!game) return { title: "Game Not Found" };
-  return { title: game.title, description: game.blurb, ...socialMetadata(`/fun/${slug}/og.png`) };
+  return {
+    title: game.title,
+    description: game.blurb,
+    ...socialMetadata(`/fun/${slug}/og.png`),
+    alternates: pageLinks(`/fun/${slug}/`),
+  };
 }
 
 export default async function GamePage({ params }: GamePageProps) {

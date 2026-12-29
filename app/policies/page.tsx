@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/site-header";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Policies & Privacy",
   description: "Copyright, content-use, and privacy information for Payas Vaishnav's website.",
+  alternates: pageLinks("/policies/"),
 };
 
 export default function PoliciesPage() {

@@ -4,10 +4,12 @@ import { getAllPosts } from "@/lib/blog";
 import { ReadDot } from "@/components/read-tracker";
 import NewBadge from "@/components/new-badge";
 import SiteHeader from "@/components/site-header";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Library",
   description: "Articles on engineering, ideas, and experiences by Payas Vaishnav.",
+  alternates: pageLinks("/library/"),
 };
 
 function formatDate(date: string) {

@@ -12,6 +12,7 @@ import CodeCopyButtons from "@/components/code-copy-buttons";
 import MermaidDiagram from "@/components/mermaid-diagram";
 import { getSystemSlugs } from "@/lib/systems";
 import { getSystemArticle } from "@/lib/system-articles";
+import { pageLinks } from "@/lib/page-links";
 
 type SystemArticlePageProps = { params: Promise<{ slug: string }> };
 
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: SystemArticlePageProps): Prom
     title: article.title,
     description: article.description,
     ...socialMetadata(`/systems-lab/${slug}/og.png`),
+    alternates: pageLinks(`/systems-lab/${slug}/`),
   };
 }
 

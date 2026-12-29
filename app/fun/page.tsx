@@ -10,11 +10,13 @@ import TileScore from "@/components/play/tile-score";
 import Working from "@/components/play/working";
 import { socialMetadata } from "@/lib/og-card";
 import { GAMES } from "@/lib/games";
+import { pageLinks } from "@/lib/page-links";
 
 export const metadata: Metadata = {
   title: "Play",
   description: "Tiny cartoon games to play while Claude or Codex is working. Beat your friends, or at least a monkey.",
   ...socialMetadata("/fun/daily/og.png"),
+  alternates: pageLinks("/fun/"),
 };
 
 export default function PlayPage() {
