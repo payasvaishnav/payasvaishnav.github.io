@@ -35,6 +35,19 @@ export function fit(canvas: HTMLCanvasElement) {
   return { paint, width, height };
 }
 
+/** Where a pointer is, in the canvas's own pixels, even if the screen was turned since the start. */
+export function pointOn(canvas: HTMLCanvasElement, event: PointerEvent) {
+  const box = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.width / ratio;
+  const height = canvas.height / ratio;
+  const scale = Math.min(canvas.clientWidth / width, canvas.clientHeight / height);
+  return {
+    x: (event.clientX - box.left - canvas.clientLeft - (canvas.clientWidth - width * scale) / 2) / scale,
+    y: (event.clientY - box.top - canvas.clientTop - (canvas.clientHeight - height * scale) / 2) / scale,
+  };
+}
+
 /** Calls `step` every frame with the seconds since the last one. Returns a stop function. */
 export function loop(step: (seconds: number) => void) {
   let last = performance.now();

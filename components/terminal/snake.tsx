@@ -74,10 +74,17 @@ export default function Snake({ onDone, onEat, cartoon = false }: {
     canvas.focus();
     const CELL = cartoon ? CARTOON_CELL : SMALL_CELL;
 
+    canvas.removeAttribute("style");
     const cols = Math.max(Math.floor(canvas.clientWidth / CELL), 8);
     const rows = Math.max(Math.floor(canvas.clientHeight / CELL), 8);
-    canvas.width = cols * CELL;
-    canvas.height = rows * CELL;
+    const ratio = cartoon ? window.devicePixelRatio || 1 : 1;
+    canvas.width = Math.round(cols * CELL * ratio);
+    canvas.height = Math.round(rows * CELL * ratio);
+    if (cartoon) {
+      paint.scale(ratio, ratio);
+      // Exactly as big as the board, so the edge you see is the wall.
+      canvas.style.cssText = `flex: none; align-self: center; margin: auto; box-sizing: content-box; width: ${cols * CELL}px; height: ${rows * CELL}px`;
+    }
 
     const same = (a: Point, b: Point) => a.x === b.x && a.y === b.y;
     const snake: Point[] = [{ x: 4, y: rows >> 1 }, { x: 3, y: rows >> 1 }];
@@ -120,6 +127,7 @@ export default function Snake({ onDone, onEat, cartoon = false }: {
       if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || body.some((p) => same(p, head))) {
         dead = true;
         setOver(true);
+        if (cartoon) timer = window.setTimeout(() => onDone(scoreRef.current), 900);
         return;
       }
       snake.unshift(head);
@@ -162,27 +170,32 @@ export default function Snake({ onDone, onEat, cartoon = false }: {
       event.preventDefault();
       event.stopPropagation();
       if (event.key === "Escape" || event.code === "KeyQ") onDone(scoreRef.current);
-      else if (event.key === "Enter" && dead) restart();
+      else if (event.key === "Enter" && dead && !cartoon) restart();
       else if (DIRS[event.code]) turn(DIRS[event.code]);
     }
 
     let start: Point | null = null;
     const down = (e: PointerEvent) => {
-      if (dead) restart();
+      if (dead && !cartoon) restart();
       start = { x: e.clientX, y: e.clientY };
     };
-    const up = (e: PointerEvent) => {
+    // Turns as soon as the finger has moved far enough, and again if it changes direction.
+    const move = (e: PointerEvent) => {
       if (!start) return;
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
-      start = null;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+      start = { x: e.clientX, y: e.clientY };
       turn(Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) });
     };
 
+    const up = () => { start = null; };
+
     window.addEventListener("keydown", onKeyDown, true);
     canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
     draw();
     timer = window.setTimeout(tick, 600);
 
@@ -190,7 +203,9 @@ export default function Snake({ onDone, onEat, cartoon = false }: {
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKeyDown, true);
       canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
     };
   }, [round, onDone, onEat, cartoon]);
 
@@ -198,10 +213,10 @@ export default function Snake({ onDone, onEat, cartoon = false }: {
     <div className="term-game">
       <div className="term-game-bar">
         <span>score {score} · best {best}</span>
-        <button type="button" className="term-link" onClick={() => onDone(score)}>quit (esc)</button>
+        <button type="button" className="term-link" onClick={() => onDone(score)}>{cartoon ? "finish" : "quit (esc)"}</button>
       </div>
       <canvas ref={canvasRef} tabIndex={-1} aria-label="Snake game. Arrow keys or swipe to steer." />
-      {over && <div className="term-game-over">game over · enter or tap to retry</div>}
+      {over && <div className="term-game-over">{cartoon ? "Ouch!" : "game over · enter or tap to retry"}</div>}
     </div>
   );
 }

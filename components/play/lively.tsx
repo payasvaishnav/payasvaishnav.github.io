@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { isOnControl } from "./shared";
 import { sfx, useMusic, wakeMusic } from "./sound";
 
 /** Starts the music, gives buttons a pop, and lets the characters watch the pointer. */
@@ -30,11 +31,21 @@ export default function Lively() {
       });
     };
 
+    // Game keys must not scroll the page, nor may the last few presses after a game ends.
+    let played = -Infinity;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.code) || isOnControl(event)) return;
+      if (document.querySelector(".play-canvas, .play-snake")) played = event.timeStamp;
+      if (event.timeStamp - played < 1200) event.preventDefault();
+    };
+
     document.addEventListener("click", onClick);
+    window.addEventListener("keydown", onKeyDown);
     window.addEventListener("pointermove", onMove);
     return () => {
       cancelAnimationFrame(frame);
       document.removeEventListener("click", onClick);
+      window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointermove", onMove);
     };
   }, []);

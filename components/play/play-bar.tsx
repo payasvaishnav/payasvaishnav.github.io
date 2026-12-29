@@ -67,7 +67,7 @@ export default function PlayBar({ slug, title }: { slug: string; title?: string 
           event.currentTarget.blur(); // so space goes back to the game
         }}
       >
-        {sound ? "🎵" : "🔇"}{!title && ` Music ${sound ? "on" : "off"}`}
+        {sound ? "🎵" : "🔇"}{!title && <span className="play-music-word">Music {sound ? "on" : "off"}</span>}
       </button>
     </div>
   );

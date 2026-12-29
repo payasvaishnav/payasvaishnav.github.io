@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { finish, isTyping, Result, Start, type Outcome } from "../shared";
 import { sfx, startEngine } from "../sound";
-import { fit, loop, sprite, toonFont, TOON } from "./canvas";
+import { fit, loop, pointOn, sprite, toonFont, TOON } from "./canvas";
 
 const FIRE_EVERY = 0.21;
 const TRIPLE_FOR = 8; // seconds a star lasts
@@ -217,10 +217,10 @@ export default function SkyPatrol() {
     const onKeyUp = (event: KeyboardEvent) => keys.delete(event.code);
     const onBlur = () => keys.clear();
     const onPointer = (event: PointerEvent) => {
-      const box = canvas.getBoundingClientRect();
-      target.x = event.clientX - box.left;
+      const at = pointOn(canvas, event);
+      target.x = at.x;
       // On a phone the plane flies above the finger, so you can see it.
-      target.y = event.clientY - box.top - (event.pointerType === "touch" ? 64 : 0);
+      target.y = at.y - (event.pointerType === "touch" ? 64 : 0);
     };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);

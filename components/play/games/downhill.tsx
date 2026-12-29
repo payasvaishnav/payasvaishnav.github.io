@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { finish, isTyping, Result, Start, type Outcome } from "../shared";
 import { sfx } from "../sound";
 import { artUrl } from "@/lib/play-art";
-import { fit, loop, toonFont, TOON } from "./canvas";
+import { fit, loop, pointOn, toonFont, TOON } from "./canvas";
 
 const PIXELS_PER_METRE = 12;
 const YETI_AT = 600;
@@ -232,7 +232,7 @@ export default function Downhill() {
     const onKeyUp = (event: KeyboardEvent) => keys.delete(event.code);
     const onBlur = () => keys.clear();
     const onPointer = (event: globalThis.PointerEvent) => {
-      pointer = event.clientX - canvas.getBoundingClientRect().left;
+      pointer = pointOn(canvas, event).x;
     };
 
     window.addEventListener("keydown", onKeyDown);

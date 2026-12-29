@@ -270,18 +270,17 @@ button.play-chip:focus-visible {
   gap: 20px;
 }
 
+/* The drawing beside the words at every width, and the button below both. */
 .play-banners .play-today {
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 14px 18px;
   padding: 18px 22px;
 }
 
-.play-banners .play-today > div {
-  flex: 1 1 200px;
-}
-
 .play-banners .play-button {
-  width: 100%;
+  grid-column: 1 / -1;
 }
 
 .play-today.is-quiz {
@@ -385,7 +384,7 @@ button.play-chip:focus-visible {
 }
 
 .play-tile p {
-  flex: 1;
+  flex: 1 0 auto;
   margin: 6px 0 10px;
   font-size: 0.95rem;
   font-weight: 500;
@@ -399,9 +398,10 @@ button.play-chip:focus-visible {
   font-weight: 700;
 }
 
-/* One game. --fit is the height left on screen under the bar. */
+/* One game. --fit is the height left on screen under the bar. It uses svh, which
+   stays put when a phone's address bar slides away, so a game never changes size. */
 .play-room {
-  --fit: clamp(290px, calc(100dvh - 92px), 640px);
+  --fit: clamp(290px, calc(100svh - 92px), 640px);
   max-width: 760px;
   margin: 0 auto;
 }
@@ -882,7 +882,12 @@ button.play-chip:focus-visible {
   border: 4px solid var(--edge);
   border-radius: 26px;
   box-shadow: 6px 6px 0 var(--edge);
+  object-fit: contain;
   touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .play-pad,
@@ -1544,8 +1549,43 @@ button.play-chip:focus-visible {
     gap: 8px;
   }
 
-  .play-bar-gap {
+  /* One row: the streak without its week, the stars, and music on the right. */
+  .play-bar {
+    flex-wrap: nowrap;
+  }
+
+  .play-bar:not(.is-slim) .play-week,
+  .play-music-word {
     display: none;
+  }
+
+  .play-streak,
+  .play-chip {
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  /* Smaller shadows, and room for them on the right, so the page sits in the middle. */
+  .play-world .page {
+    padding-inline: 16px 19px;
+  }
+
+  .play-today,
+  .play-tile,
+  .play-stage,
+  .play-canvas,
+  .play-snake {
+    box-shadow: 3px 3px 0 var(--edge);
+  }
+
+  .play-foot a {
+    padding: 8px 0;
+  }
+
+  .play-tile p,
+  .play-today p,
+  .play-how {
+    text-wrap: balance;
   }
 
   .play-streak,
@@ -1554,10 +1594,10 @@ button.play-chip:focus-visible {
     font-size: 0.92rem;
   }
 
-  .play-today {
-    flex-wrap: wrap;
-    gap: 12px 16px;
-    padding: 16px 18px;
+  .play-today,
+  .play-banners .play-today {
+    gap: 12px 14px;
+    padding: 14px 16px;
   }
 
   .play-today .play-art {
@@ -1591,7 +1631,7 @@ button.play-chip:focus-visible {
   }
 
   .play-tile :is(a, button) {
-    font-size: 1.15rem;
+    font-size: clamp(0.95rem, 4.5vw, 1.15rem);
   }
 
   .play-stage {
@@ -1600,11 +1640,11 @@ button.play-chip:focus-visible {
   }
 
   .play-room {
-    --fit: clamp(290px, calc(100dvh - 84px), 640px);
+    --fit: clamp(290px, calc(100svh - 84px), 640px);
   }
 
   .play-bar.is-slim h1 {
-    font-size: 1.35rem;
+    font-size: clamp(1rem, 4.7vw, 1.35rem);
   }
 
   /* The terminal button would sit on top of the game. */
@@ -1748,7 +1788,7 @@ button.play-chip:focus-visible {
   }
 
   .play-room {
-    --fit: clamp(230px, calc(100dvh - 70px), 640px);
+    --fit: clamp(230px, calc(100svh - 70px), 640px);
   }
 
   .play-art.is-big {
@@ -1862,4 +1902,26 @@ button.play-chip:focus-visible {
 
 .play-bar.is-slim .play-bar-gap {
   display: block;
+}
+
+/* The smallest phones */
+@media (max-width: 350px) {
+  .play-heading {
+    font-size: 2.2rem;
+  }
+
+  .play-bar {
+    gap: 6px;
+  }
+
+  .play-streak,
+  .play-chip {
+    gap: 4px;
+    padding-inline: 7px;
+    font-size: 0.85rem;
+  }
+
+  .play-bar.is-slim h1 {
+    font-size: 0.95rem;
+  }
 }
