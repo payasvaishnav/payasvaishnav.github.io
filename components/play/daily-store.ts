@@ -15,7 +15,7 @@ export type DailyState = { day: number; scores: number[]; streak: number };
 const EMPTY: DailyState = { day: 0, scores: [], streak: 0 };
 
 /** Day 1 is 29 December 2026. Uses the visitor's own midnight. */
-export function dayNumber() {
+function calendarDay() {
   const now = new Date();
   return Math.max(Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - FIRST_DAY) / DAY_MS) + 1, 1);
 }
@@ -62,6 +62,15 @@ function subscribe(listener: () => void) {
   };
 }
 
+/**
+ * The day to play. Flying west can turn the date back to a day that is already
+ * behind you, so the later one counts until the calendar catches up.
+ */
+function dayNumber() {
+  const day = calendarDay();
+  return parse(readRaw()).day === day + 1 ? day + 1 : day;
+}
+
 /** Today's number, or 0 before the page has loaded. */
 export const useToday = () => useSyncExternalStore(subscribe, dayNumber, () => 0);
 
@@ -78,6 +87,7 @@ export function saveRound(day: number, score: number) {
   const saved = parse(readRaw());
   const scores = saved.day === day ? [...saved.scores, score] : [score];
   if (scores.length > ROUNDS) return;
+  if (saved.day === day + 1) return; // an old tab finishing yesterday must not undo today
   const kept = saved.day === day || (saved.day === day - 1 && saved.scores.length === ROUNDS) ? saved.streak : 0;
   memory = JSON.stringify({ day, scores, streak: scores.length === ROUNDS ? kept + 1 : kept });
   try {

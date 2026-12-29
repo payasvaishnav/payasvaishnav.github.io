@@ -5,7 +5,7 @@ import { DAILY, rankOf } from "@/lib/games";
 import { useChallenge } from "./challenge";
 import Confetti from "./confetti";
 import { ROUND_KINDS } from "./daily-rounds";
-import { dayNumber, ROUNDS, roundsFor, saveRound, useDaily, useToday, type Kind } from "./daily-store";
+import { ROUNDS, roundsFor, saveRound, useDaily, useToday, type Kind } from "./daily-store";
 import { seeded } from "./random";
 import SharePanel from "./share-panel";
 import { Start } from "./shared";
@@ -20,20 +20,23 @@ export default function Daily() {
   // Fixed once play starts, so midnight cannot swap the rounds halfway.
   const [started, setStarted] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
-  const day = started ?? today;
+  const current = useDaily(today);
+  // Unless today was already begun in another tab: then this one is out of date.
+  const stale = started !== null && today === started + 1 && current.scores.length > 0;
+  const day = started === null || stale ? today : started;
   const { scores, streak, done } = useDaily(day);
   const challenge = useChallenge();
   const kinds = roundsFor(day);
 
   if (day === 0) return <div className="play-stage is-bright" />;
 
-  if (done && !playing) {
+  if (done && (!playing || stale)) {
     return <Finished day={day} kinds={kinds} scores={scores} streak={streak} challenge={challenge?.day === day ? challenge : null} />;
   }
 
-  if (started === null) {
+  if (started === null || stale) {
     return (
-      <Start slug="daily" onStart={() => { setStarted(dayNumber()); setPlaying(true); }}>
+      <Start slug="daily" onStart={() => { setStarted(today); setPlaying(true); }}>
         {scores.length ? `Carry on with round ${scores.length + 1}` : `Play challenge #${day}`}
       </Start>
     );
