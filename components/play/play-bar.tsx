@@ -27,7 +27,7 @@ export default function PlayBar({ slug, title }: { slug: string; title?: string 
       {title && (
         <>
           <Link href="/fun" className="play-chip" aria-label="All games">←</Link>
-          <h2>{title}</h2>
+          <h1>{title}</h1>
           <span className="play-bar-gap" />
         </>
       )}

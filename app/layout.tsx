@@ -10,7 +10,7 @@ const readable = Atkinson_Hyperlegible({
   variable: "--font-readable",
   preload: false,
 });
-import PublicOnly from "@/components/public-only";
+import PublicOnly, { NotInGames } from "@/components/public-only";
 import ContactTicker from "@/components/contact-ticker";
 import SiteFooter from "@/components/site-footer";
 import Analytics from "@/components/analytics";
@@ -61,9 +61,9 @@ export default function RootLayout({
         </PublicOnly>
         {children}
         <PublicOnly>
-          {site.features.ticker && <ContactTicker />}
+          <NotInGames>{site.features.ticker && <ContactTicker />}</NotInGames>
           <SiteFooter />
-          {site.features.terminal && <TerminalBot />}
+          <NotInGames>{site.features.terminal && <TerminalBot />}</NotInGames>
           <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         </PublicOnly>
       </body>

@@ -10,6 +10,7 @@ import { saveScore } from "./scores";
 import SharePanel from "./share-panel";
 import { sfx } from "./sound";
 import Stars from "./stars";
+import Working from "./working";
 
 export type Outcome = { score: number; record: boolean };
 
@@ -84,6 +85,7 @@ export function Result({ slug, outcome, onAgain, label, children }: {
         )}
       </div>
       {children && <div className="play-notes">{children}</div>}
+      <p className="play-while"><Working /> AI still busy? One more.</p>
       <button type="button" className="play-button" onClick={again}>Play again</button>
       <SharePanel slug={slug} score={outcome.score} label={label} />
     </div>

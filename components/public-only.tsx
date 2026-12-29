@@ -9,3 +9,8 @@ import { usePathname } from "next/navigation";
 export default function PublicOnly({ children }: { children: React.ReactNode }) {
   return usePathname().startsWith("/satya_7x4ak") ? null : children;
 }
+
+/** Leaves the bot and the moving contact line off the games pages. */
+export function NotInGames({ children }: { children: React.ReactNode }) {
+  return /^\/fun(\/|$)/.test(usePathname()) ? null : children;
+}

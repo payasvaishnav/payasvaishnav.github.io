@@ -10,16 +10,6 @@ html[data-theme="dark"] .play-world {
   --edge: #f1e8d6;
 }
 
-/* The header sticks to the top but is only as wide as the text. Tile shadows reach
-   a little further, so its background does too. */
-.play-world .topbar::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -16px;
-  background: var(--background);
-}
-
 .play-heading,
 .play-today,
 .play-tile,
@@ -27,8 +17,79 @@ html[data-theme="dark"] .play-world {
   font-family: var(--font-toon), var(--font-inter), sans-serif;
 }
 
+.play-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin: 8px 0 14px;
+}
+
+/* "✻ Enchanting…": what the AI is doing while you play */
+.play-while {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 20px 0 0;
+  font-family: var(--font-toon), sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* One above the other, so a longer word never moves the text beside it. */
+.play-stage .play-while {
+  flex-direction: column;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .play-while {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .play-stage .play-while {
+    align-items: center;
+  }
+}
+
+.play-working {
+  display: inline-flex;
+  gap: 8px;
+  padding: 5px 12px;
+  color: #ff9d76;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95rem;
+  background: #1d1a26;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+}
+
+.play-stage .play-working {
+  border-color: var(--ink);
+}
+
+.play-working i {
+  font-style: normal;
+  animation: play-working-turn 2.6s linear infinite;
+}
+
+.play-working span {
+  animation: play-working-in 0.25s ease-out;
+}
+
+@keyframes play-working-turn {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes play-working-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
 .play-heading {
-  margin: 20px 0 14px;
+  margin: 0;
   font-family: var(--font-toon), sans-serif;
   font-size: 2.8rem;
   font-weight: 800;
@@ -338,9 +399,9 @@ button.play-chip:focus-visible {
   font-weight: 700;
 }
 
-/* One game. --fit is the height left on screen under the header and the bar. */
+/* One game. --fit is the height left on screen under the bar. */
 .play-room {
-  --fit: clamp(290px, calc(100dvh - 152px), 640px);
+  --fit: clamp(290px, calc(100dvh - 92px), 640px);
   max-width: 760px;
   margin: 0 auto;
 }
@@ -350,7 +411,7 @@ button.play-chip:focus-visible {
   margin: 12px 0;
 }
 
-.play-bar.is-slim h2 {
+.play-bar.is-slim h1 {
   overflow: hidden;
   margin: 0;
   color: var(--foreground);
@@ -381,11 +442,47 @@ button.play-chip:focus-visible {
   transform: rotate(-1deg);
 }
 
+.play-made {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-toon), sans-serif;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.play-made a {
+  display: inline-block;
+  padding: 8px 0;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: #ffb020;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.play-note {
+  margin: 24px 0;
+  font-family: var(--font-toon), sans-serif;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.play-room .play-note {
+  margin: 0;
+}
+
+.play-room .play-made {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
 .play-foot {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  margin: 24px 0 36px;
+  margin: 24px 0 14px;
   font-weight: 600;
 }
 
@@ -1293,7 +1390,7 @@ button.play-chip:focus-visible {
 .play-monkey {
   display: grid;
   gap: 8px;
-  width: min(100%, calc((var(--fit) - 160px) * 1.2));
+  width: min(100%, calc((var(--fit) - 172px) * 1.2));
 }
 
 .play-monkey > * {
@@ -1503,10 +1600,10 @@ button.play-chip:focus-visible {
   }
 
   .play-room {
-    --fit: clamp(290px, calc(100dvh - 176px), 640px);
+    --fit: clamp(290px, calc(100dvh - 84px), 640px);
   }
 
-  .play-bar.is-slim h2 {
+  .play-bar.is-slim h1 {
     font-size: 1.35rem;
   }
 
@@ -1646,10 +1743,6 @@ button.play-chip:focus-visible {
 
 /* A phone on its side: the game takes the whole screen, and the bar still leads back. */
 @media (max-height: 480px) {
-  body:has(.play-room) .topbar {
-    display: none;
-  }
-
   .page:has(.play-room) {
     padding-top: 0;
   }

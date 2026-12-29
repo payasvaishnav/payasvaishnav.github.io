@@ -2,25 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Art from "@/components/play/art";
 import DailyBanner from "@/components/play/daily-banner";
+import GlitchNote from "@/components/play/glitch-note";
+import MadeBy from "@/components/play/made-by";
 import PlayBar from "@/components/play/play-bar";
 import SurpriseTile from "@/components/play/surprise-tile";
 import TileScore from "@/components/play/tile-score";
-import SiteHeader from "@/components/site-header";
+import Working from "@/components/play/working";
 import { socialMetadata } from "@/lib/og-card";
 import { GAMES } from "@/lib/games";
 
 export const metadata: Metadata = {
   title: "Play",
-  description: "Tiny cartoon games and a daily challenge. Beat your friends, or at least a monkey.",
+  description: "Tiny cartoon games to play while Claude or Codex is working. Beat your friends, or at least a monkey.",
   ...socialMetadata("/fun/daily/og.png"),
 };
 
 export default function PlayPage() {
   return (
     <main className="page">
-      <SiteHeader />
       <PlayBar slug="hub" />
-      <h2 className="play-heading">Let&apos;s play!</h2>
+      <p className="play-while">Claude or Codex is working? <Working /></p>
+      <div className="play-title">
+        <h1 className="play-heading">Let&apos;s play!</h1>
+        <MadeBy />
+      </div>
       <div className="play-banners">
         <DailyBanner />
         <section className="play-today is-quiz">
@@ -44,6 +49,7 @@ export default function PlayPage() {
         ))}
         <SurpriseTile />
       </ul>
+      <GlitchNote />
     </main>
   );
 }
