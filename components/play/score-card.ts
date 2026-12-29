@@ -7,6 +7,26 @@ const WIDTH = 1080;
 const HEIGHT = 1350;
 const PAPER = "#fffaf0";
 
+/** What a card can be coloured. The last one, yellow, is only ever picked by hand. */
+export const CARD_COLOURS = [
+  { name: "Pink", colour: "#ff9fcf" },
+  { name: "Coral", colour: "#ff9f8a" },
+  { name: "Lime", colour: "#b6ec6a" },
+  { name: "Mint", colour: "#7feac0" },
+  { name: "Blue", colour: "#86cbff" },
+  { name: "Purple", colour: "#b9a5ff" },
+  { name: "Yellow", colour: "#ffc93c" },
+];
+
+let last = "";
+
+/** A surprise for every new card, never the same twice in a row. */
+export function randomColour() {
+  const choices = CARD_COLOURS.slice(0, -1).filter(({ colour }) => colour !== last);
+  last = choices[Math.floor(Math.random() * choices.length)].colour;
+  return last;
+}
+
 const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
   const image = new Image();
   image.onload = () => resolve(image);
@@ -15,10 +35,11 @@ const loadImage = (src: string) => new Promise<HTMLImageElement>((resolve, rejec
 });
 
 /** Draws the picture people share. `name` may be empty. */
-export async function drawScoreCard({ slug, score, name, kicker }: {
+export async function drawScoreCard({ slug, score, name, colour, kicker }: {
   slug: string;
   score: number;
   name: string;
+  colour: string;
   kicker?: string;
 }): Promise<Blob | null> {
   const game = getGame(slug)!;
@@ -37,11 +58,11 @@ export async function drawScoreCard({ slug, score, name, kicker }: {
   if (!paint) return null;
 
   /** One centred line, shrunk until it fits. */
-  const write = (text: string, y: number, size: number, colour = INK, room = 860) => {
+  const write = (text: string, y: number, size: number, ink = INK, room = 860) => {
     let fitted = size;
     paint.font = font(fitted);
     while (fitted > 20 && paint.measureText(text).width > room) paint.font = font((fitted -= 3));
-    paint.fillStyle = colour;
+    paint.fillStyle = ink;
     paint.textAlign = "center";
     paint.textBaseline = "middle";
     paint.fillText(text, WIDTH / 2, y);
@@ -54,7 +75,7 @@ export async function drawScoreCard({ slug, score, name, kicker }: {
     paint.fill();
   };
 
-  paint.fillStyle = game.colour;
+  paint.fillStyle = colour;
   paint.fillRect(0, 0, WIDTH, HEIGHT);
   paint.fillStyle = "rgba(255, 255, 255, 0.38)"; // sunburst behind the character
   for (let ray = 0; ray < 14; ray += 1) {

@@ -4,7 +4,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { FaTelegram, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { captionOf, getGame } from "@/lib/games";
 import { challengeUrl, NAME_LIMIT, readName, saveName } from "./challenge";
-import { drawScoreCard } from "./score-card";
+import { CARD_COLOURS, drawScoreCard, randomColour } from "./score-card";
 
 type Card = { file: File; url: string; data: string };
 
@@ -60,6 +60,7 @@ export default function SharePanel({ slug, score, day, label, extra }: {
 }) {
   // Only rendered after a game, so never on the server.
   const [name, setName] = useState(readName);
+  const [colour, setColour] = useState(randomColour);
   const [card, setCard] = useState<Card | null>(null);
   const [note, setNote] = useState("");
   const game = getGame(slug)!;
@@ -72,7 +73,7 @@ export default function SharePanel({ slug, score, day, label, extra }: {
     let stale = false;
     let made = "";
     const timer = window.setTimeout(async () => {
-      const blob = await drawScoreCard({ slug, score, name: name.trim(), kicker: day ? `#${day}` : label && `: ${label}` }).catch(() => null);
+      const blob = await drawScoreCard({ slug, score, name: name.trim(), colour, kicker: day ? `#${day}` : label && `: ${label}` }).catch(() => null);
       const data = blob && await readAsDataUrl(blob).catch(() => "");
       if (stale || !blob) return;
       made = URL.createObjectURL(blob);
@@ -83,7 +84,7 @@ export default function SharePanel({ slug, score, day, label, extra }: {
       window.clearTimeout(timer);
       if (made) window.setTimeout(() => URL.revokeObjectURL(made), 1000);
     };
-  }, [slug, score, name, day, label]);
+  }, [slug, score, name, colour, day, label]);
 
   const tell = (message: string) => {
     setNote(message);
@@ -141,7 +142,7 @@ export default function SharePanel({ slug, score, day, label, extra }: {
       {card
         // eslint-disable-next-line @next/next/no-img-element -- made in the browser, nothing to optimise
         ? <img src={card.url} width={1080} height={1350} alt={`Score card: ${game.title}, ${game.format(score)}`} />
-        : <span className="play-share-blank" />}
+        : <span className="play-share-blank" style={{ background: colour }} />}
       <div>
         <label>
           Your name on the card
@@ -157,6 +158,19 @@ export default function SharePanel({ slug, score, day, label, extra }: {
             }}
           />
         </label>
+        <div className="play-swatches" role="group" aria-label="Card colour">
+          {CARD_COLOURS.map((option) => (
+            <button
+              key={option.name}
+              type="button"
+              aria-label={option.name}
+              aria-pressed={option.colour === colour}
+              title={option.name}
+              style={{ background: option.colour }}
+              onClick={() => setColour(option.colour)}
+            />
+          ))}
+        </div>
         <button type="button" className="play-button is-hot" disabled={!card} onClick={shareCard}>
           {card && !canShareFile(card.file) ? "Copy card + caption" : "Share card + caption"}
         </button>
