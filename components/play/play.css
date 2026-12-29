@@ -649,8 +649,9 @@ button.play-chip:focus-visible {
 
 .play-share-more {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 22px;
+  gap: 0 16px;
 }
 
 .play-share-more > * {
