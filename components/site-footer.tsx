@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
+import CurrentYear from "@/components/current-year";
 import GmailIcon from "@/components/gmail-icon";
 import { artSvg } from "@/lib/play-art";
 
@@ -16,7 +17,7 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <p className="site-footer-copy">
-          &copy; 2026 <Link href="/">Payas Vaishnav</Link>{" "}
+          &copy; <CurrentYear built={new Date().getFullYear()} /> <Link href="/">Payas Vaishnav</Link>{" "}
           <span aria-hidden="true">·</span>{" "}
           <Link href="/policies">Policies &amp; Privacy</Link>{" "}
           <span aria-hidden="true">·</span> <Link href="/support">Support me</Link>

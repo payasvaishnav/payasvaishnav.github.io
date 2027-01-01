@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CurrentYear from "@/components/current-year";
 import SiteHeader from "@/components/site-header";
 import { pageLinks } from "@/lib/page-links";
 
@@ -51,7 +52,7 @@ export default function PoliciesPage() {
             articles, write-ups, text, images, graphics, project descriptions,
             code samples, and other original materials.
           </p>
-          <p>&copy; 2026 Payas Vaishnav. All rights reserved.</p>
+          <p>&copy; <CurrentYear built={new Date().getFullYear()} /> Payas Vaishnav. All rights reserved.</p>
           <p className="policy-notice">
             <strong>No reuse without permission.</strong> Content published on
             this website must not be copied, reproduced, republished,
